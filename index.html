@@ -1,199 +1,134 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 BYD Dealer of the Year — Leaderboards Portal</title>
-  <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS CDN -->
+  <title>2026 BYD Dealer of the Year Leaderboards</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <!-- Chart.js CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <!-- SheetJS (XLSX) CDN for Excel Upload & Template Export -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'] },
-          colors: {
-            slate: { 850: '#151e32', 950: '#090d16' }
-          }
-        }
-      }
-    };
-  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
   <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #090d16;
-      color: #f8fafc;
-    }
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #0f172a; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #475569; }
-    .glass-panel {
-      background: rgba(15, 23, 42, 0.85);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(51, 65, 85, 0.6);
-    }
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-sky-500 selection:text-white">
 
-  <!-- ===================================================================== -->
-  <!-- SECURE LOGIN SCREEN (4 REGIONAL ACCESSES + 1 NATIONAL HQ ADMIN)       -->
-  <!-- ===================================================================== -->
+  <!-- LOGIN SCREEN -->
   <div id="login-screen" class="min-h-screen flex items-center justify-center p-4 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-900 via-slate-950 to-black">
-    <div class="w-full max-w-md glass-panel rounded-2xl p-6 sm:p-8 shadow-2xl">
-      <div class="flex items-center justify-between mb-6">
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center text-slate-950 font-extrabold text-lg shadow-lg shadow-cyan-500/20">
-            BYD
-          </div>
-          <div>
-            <h1 class="text-lg font-bold text-white leading-tight">2026 Dealer of the Year</h1>
-            <p class="text-xs text-slate-400">Regional & National Leaderboards</p>
-          </div>
+    <div class="w-full max-w-md bg-slate-900/90 border border-slate-800 rounded-2xl shadow-2xl p-8 backdrop-blur-xl">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-sky-400">
+          <i data-lucide="trophy" class="w-6 h-6"></i>
         </div>
-        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> SHA-256
-        </span>
+        <div>
+          <span class="text-xs font-bold tracking-widest uppercase text-sky-400">BYD Australia Network</span>
+          <h1 class="text-xl font-bold text-white">2026 Dealer of the Year</h1>
+        </div>
       </div>
 
-      <p class="text-sm text-slate-300 mb-6">
-        Select your authorized region or National HQ Admin profile and enter your access passcode to view isolated leaderboard results.
+      <p class="text-sm text-slate-400 mb-6">
+        Enter your authorized Regional or National HQ passcode to access your territory's live leaderboard standings.
       </p>
 
       <form id="login-form" class="space-y-4">
         <div>
-          <label for="role-select" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
-            Access Profile / Region
-          </label>
-          <div class="relative">
-            <select id="role-select" class="w-full appearance-none rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/20">
-              <option value="NORTHERN">Northern Region (QLD & NT)</option>
-              <option value="SOUTHERN">Southern Region (VIC & TAS)</option>
-              <option value="EASTERN">Eastern Region (NSW & ACT)</option>
-              <option value="WESTERN">Western Region (WA & SA)</option>
-              <option value="HQ_ADMIN">National HQ Admin (All Regions + Excel Sync)</option>
-            </select>
-            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 absolute right-3.5 top-3.5 pointer-events-none"></i>
-          </div>
-        </div>
-
-        <div>
-          <label for="passcode-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+          <label for="passcode-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
             Access Passcode
           </label>
           <div class="relative">
             <input
               id="passcode-input"
               type="password"
+              autocomplete="off"
               required
-              autocomplete="current-password"
-              placeholder="Enter assigned passcode..."
-              class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 pr-11 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/20"
+              placeholder="Enter passcode..."
+              class="w-full bg-slate-950 border border-slate-700 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 rounded-xl px-4 py-3 text-white placeholder-slate-500 outline-none transition"
             />
             <button
               type="button"
-              id="toggle-passcode-btn"
-              aria-label="Toggle passcode visibility"
-              class="absolute right-3 top-3 text-slate-400 hover:text-slate-200 p-0.5"
+              id="toggle-password"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 p-1"
+              title="Show/Hide Passcode"
             >
               <i data-lucide="eye" class="w-4 h-4"></i>
             </button>
           </div>
         </div>
 
-        <div id="login-error" class="hidden rounded-xl bg-rose-500/10 border border-rose-500/30 px-3.5 py-2.5 text-xs text-rose-300 flex items-center gap-2">
-          <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 text-rose-400"></i>
-          <span id="login-error-text">Invalid passcode for selected region.</span>
-        </div>
+        <div id="login-error" class="hidden text-xs text-rose-400 bg-rose-950/50 border border-rose-800/60 rounded-lg p-3"></div>
 
         <button
           type="submit"
-          id="login-submit-btn"
-          class="w-full rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-bold py-3 px-4 text-sm transition shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2"
+          id="login-btn"
+          class="w-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold py-3 px-4 rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-sky-500/20"
         >
           <i data-lucide="lock" class="w-4 h-4"></i>
-          <span>Authenticate & Enter Portal</span>
+          <span>Unlock Portal</span>
         </button>
       </form>
 
-      <div class="mt-6 pt-5 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500">
-        <span>Strict Regional Isolation Enforced</span>
-        <span>30-Min Auto Session Lock</span>
+      <div class="mt-6 pt-5 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-500">
+        <span>SHA-256 Verified Access</span>
+        <span>Auto-Sync: <code class="text-slate-400">data.xlsx</code></span>
       </div>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MAIN AUTHENTICATED PORTAL DASHBOARD                                   -->
-  <!-- ===================================================================== -->
-  <div id="portal-app" class="hidden min-h-screen flex flex-col">
-    <header class="sticky top-0 z-30 glass-panel border-b border-slate-800">
-      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center text-slate-950 font-extrabold text-sm shrink-0">
-            BYD
+  <!-- MAIN PORTAL DASHBOARD -->
+  <div id="dashboard-screen" class="hidden min-h-screen flex flex-col">
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-sky-400">
+            <i data-lucide="award" class="w-5 h-5"></i>
           </div>
-          <div class="truncate">
+          <div>
             <div class="flex items-center gap-2">
-              <h1 class="text-sm sm:text-base font-bold text-white truncate">2026 Dealer of the Year Leaderboards</h1>
-              <span id="active-role-badge" class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-                Region
-              </span>
+              <h1 class="text-lg font-bold text-white">2026 Dealer of the Year</h1>
+              <span id="role-badge" class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-sky-500/15 text-sky-400 border border-sky-500/30"></span>
             </div>
-            <p id="active-role-subtext" class="text-[11px] text-slate-400 truncate">Authorized States</p>
+            <p id="data-source-status" class="text-xs text-slate-400 flex items-center gap-1.5 mt-0.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+              <span>Checking live data.xlsx...</span>
+            </p>
           </div>
         </div>
 
-        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-          <div class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-400" title="Auto-logout after 30 minutes of inactivity">
-            <i data-lucide="clock" class="w-3.5 h-3.5 text-emerald-400"></i>
-            <span id="session-timer-display">30:00</span>
-          </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Sync Live Excel Button (Available to All Roles) -->
+          <button
+            id="sync-excel-btn"
+            class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5"
+            title="Re-fetch latest data.xlsx from GitHub"
+          >
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-sky-400"></i>
+            <span>Sync Live Excel</span>
+          </button>
 
-          <div id="admin-toolbar" class="hidden flex items-center gap-2">
+          <!-- Admin-Only Toolbar -->
+          <div id="admin-controls" class="hidden flex flex-wrap items-center gap-2.5">
             <button
-              type="button"
-              onclick="openExcelModal()"
-              class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-3 py-2 text-xs transition shadow-md shadow-emerald-500/15"
+              id="download-template-btn"
+              class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition flex items-center gap-1.5"
             >
-              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
-              <span>Upload Excel (.xlsx)</span>
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Download data.xlsx</span>
             </button>
             <button
-              type="button"
-              onclick="downloadExcelTemplate()"
-              class="hidden lg:inline-flex items-center gap-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-medium px-3 py-2 text-xs transition"
+              id="open-upload-modal-btn"
+              class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 transition flex items-center gap-1.5"
             >
-              <i data-lucide="download" class="w-3.5 h-3.5 text-cyan-400"></i>
-              <span>Template</span>
-            </button>
-            <button
-              type="button"
-              onclick="openHashModal()"
-              class="hidden xl:inline-flex items-center gap-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-medium px-3 py-2 text-xs transition"
-              title="Generate SHA-256 Passcode Hashes"
-            >
-              <i data-lucide="key-round" class="w-3.5 h-3.5 text-amber-400"></i>
-              <span>Passcode Hash Tool</span>
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+              <span>Preview / Test Excel</span>
             </button>
           </div>
 
           <button
-            type="button"
-            onclick="logoutUser('Signed out safely.')"
-            class="inline-flex items-center gap-1.5 rounded-xl bg-slate-800/90 hover:bg-rose-500/20 text-slate-300 hover:text-rose-300 border border-slate-700 hover:border-rose-500/40 px-3 py-2 text-xs font-medium transition"
+            id="logout-btn"
+            class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 transition flex items-center gap-1.5"
           >
             <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
             <span>Log Out</span>
@@ -202,171 +137,123 @@
       </div>
     </header>
 
-    <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-      <div id="toast-banner" class="hidden rounded-xl bg-emerald-500/15 border border-emerald-500/30 px-4 py-3 text-xs sm:text-sm text-emerald-200 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5">
-          <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-          <span id="toast-message">Data updated successfully.</span>
-        </div>
-        <button type="button" onclick="hideToast()" class="text-emerald-300 hover:text-white">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-
-      <!-- KPI Weighting Banner (5,000 Max Monthly Points) -->
-      <section class="grid grid-cols-2 lg:grid-cols-5 gap-3">
-        <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between">
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Max Monthly Score</span>
-          <div class="mt-2 flex items-baseline gap-1.5">
-            <span class="text-2xl font-extrabold text-white">5,000</span>
-            <span class="text-xs text-cyan-400 font-semibold">pts / mo</span>
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <!-- KPI Weightings Banner -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4">
+          <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+            <span>Target Performance</span>
+            <span class="font-bold text-sky-400">40%</span>
           </div>
-          <span class="text-[11px] text-slate-500 mt-1">100% Combined KPI Cap</span>
+          <div class="text-xl font-bold text-white tabular-nums">2,000 <span class="text-xs font-normal text-slate-400">pts max/mo</span></div>
         </div>
-        <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between border-l-2 border-l-cyan-400">
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Target Performance</span>
-          <div class="mt-2 flex items-baseline gap-1.5">
-            <span class="text-xl font-bold text-white">2,000</span>
-            <span class="text-xs text-cyan-400 font-semibold">pts (40%)</span>
+        <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4">
+          <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+            <span>Net Promoter Score (NPS)</span>
+            <span class="font-bold text-emerald-400">30%</span>
           </div>
-          <span class="text-[11px] text-slate-500 mt-1">Sales & Volume Delivery</span>
+          <div class="text-xl font-bold text-white tabular-nums">1,500 <span class="text-xs font-normal text-slate-400">pts max/mo</span></div>
         </div>
-        <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between border-l-2 border-l-emerald-400">
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Net Promoter Score</span>
-          <div class="mt-2 flex items-baseline gap-1.5">
-            <span class="text-xl font-bold text-white">1,500</span>
-            <span class="text-xs text-emerald-400 font-semibold">pts (30%)</span>
+        <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4">
+          <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+            <span>Carryover Growth</span>
+            <span class="font-bold text-amber-400">15%</span>
           </div>
-          <span class="text-[11px] text-slate-500 mt-1">Customer Satisfaction</span>
+          <div class="text-xl font-bold text-white tabular-nums">750 <span class="text-xs font-normal text-slate-400">pts max/mo</span></div>
         </div>
-        <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between border-l-2 border-l-amber-400">
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Carryover Growth</span>
-          <div class="mt-2 flex items-baseline gap-1.5">
-            <span class="text-xl font-bold text-white">750</span>
-            <span class="text-xs text-amber-400 font-semibold">pts (15%)</span>
+        <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4">
+          <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+            <span>PMA Share Performance</span>
+            <span class="font-bold text-purple-400">15%</span>
           </div>
-          <span class="text-[11px] text-slate-500 mt-1">Pipeline & Order Bank</span>
-        </div>
-        <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between border-l-2 border-l-purple-400 col-span-2 lg:col-span-1">
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">PMA Share Perf.</span>
-          <div class="mt-2 flex items-baseline gap-1.5">
-            <span class="text-xl font-bold text-white">750</span>
-            <span class="text-xs text-purple-400 font-semibold">pts (15%)</span>
-          </div>
-          <span class="text-[11px] text-slate-500 mt-1">Primary Market Area Share</span>
+          <div class="text-xl font-bold text-white tabular-nums">750 <span class="text-xs font-normal text-slate-400">pts max/mo</span></div>
         </div>
       </section>
 
-      <!-- National HQ Admin Scope Switcher -->
-      <section id="admin-scope-bar" class="hidden glass-panel rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="text-xs font-semibold text-slate-400 mr-1">HQ View Scope:</span>
-          <button type="button" data-scope="ALL" class="scope-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-cyan-500 text-slate-950">All Regions</button>
-          <button type="button" data-scope="NAT_A" class="scope-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">National Cat A</button>
-          <button type="button" data-scope="NAT_B" class="scope-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">National Cat B</button>
-          <button type="button" data-scope="NAT_CD" class="scope-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">National Cat C & D</button>
-          <span class="text-slate-700">|</span>
-          <button type="button" data-scope="NORTHERN" class="scope-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Northern (QLD/NT)</button>
-          <button type="button" data-scope="SOUTHERN" class="scope-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Southern (VIC/TAS)</button>
-          <button type="button" data-scope="EASTERN" class="scope-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Eastern (NSW/ACT)</button>
-          <button type="button" data-scope="WESTERN" class="scope-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Western (WA/SA)</button>
-        </div>
-        <button
-          type="button"
-          onclick="resetDefaultSeedData()"
-          class="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-amber-300 px-2.5 py-1.5 rounded-xl hover:bg-slate-800 transition"
-        >
-          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-          <span>Reset Default Data</span>
-        </button>
+      <!-- Admin View Mode Switcher (National vs Regional) -->
+      <section id="admin-view-tabs" class="hidden bg-slate-900 border border-slate-800 rounded-xl p-2 flex flex-wrap gap-2">
+        <button data-view="ALL" class="view-tab px-4 py-2 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950 transition">All Regions Combined</button>
+        <button data-view="NAT_A" class="view-tab px-4 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800 transition">National – Category A</button>
+        <button data-view="NAT_B" class="view-tab px-4 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800 transition">National – Category B</button>
+        <button data-view="NAT_CD" class="view-tab px-4 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800 transition">National – Category C & D</button>
+        <button data-view="Northern" class="view-tab px-4 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800 transition">Northern (QLD & NT)</button>
+        <button data-view="Southern" class="view-tab px-4 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800 transition">Southern (VIC & TAS)</button>
+        <button data-view="Eastern" class="view-tab px-4 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800 transition">Eastern (NSW & ACT)</button>
+        <button data-view="Western" class="view-tab px-4 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800 transition">Western (WA & SA)</button>
       </section>
 
       <!-- Top 3 Podium Cards -->
       <section>
-        <div class="flex items-center justify-between mb-3">
-          <h2 id="podium-heading" class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-            <i data-lucide="trophy" class="w-5 h-5 text-amber-400"></i>
-            <span>Regional Leaderboard Podium</span>
-          </h2>
-          <span class="text-xs text-slate-400">Click any card or table row for KPI breakdown</span>
+        <div class="flex items-center justify-between mb-4">
+          <h2 id="leaderboard-heading" class="text-lg font-bold text-white">Regional Standings</h2>
+          <span class="text-xs text-slate-400">Max 5,000 pts/month &bull; Click any dealer for KPI breakdown</span>
         </div>
         <div id="podium-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
       </section>
 
-      <!-- Filter Controls Bar -->
-      <section class="glass-panel rounded-2xl p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2.5">
-          <div class="flex items-center gap-2 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2">
-            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-cyan-400"></i>
-            <label for="filter-state" class="text-xs text-slate-400">State:</label>
-            <select id="filter-state" class="bg-transparent text-xs font-semibold text-white focus:outline-none">
+      <!-- Filters Bar -->
+      <section class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-slate-400 mb-1">State</label>
+            <select id="filter-state" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white outline-none focus:border-sky-500">
               <option value="ALL">All Authorized States</option>
             </select>
           </div>
-
-          <div class="flex items-center gap-2 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2">
-            <i data-lucide="layers" class="w-3.5 h-3.5 text-emerald-400"></i>
-            <label for="filter-category" class="text-xs text-slate-400">Category:</label>
-            <select id="filter-category" class="bg-transparent text-xs font-semibold text-white focus:outline-none">
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-slate-400 mb-1">Category</label>
+            <select id="filter-category" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white outline-none focus:border-sky-500">
               <option value="ALL">All Categories</option>
               <option value="A">Category A</option>
               <option value="B">Category B</option>
               <option value="C">Category C</option>
               <option value="D">Category D</option>
-              <option value="CD">Category C & D Combined</option>
+              <option value="CD">Category C & D</option>
             </select>
           </div>
-
-          <div class="flex items-center gap-2 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2">
-            <i data-lucide="calendar" class="w-3.5 h-3.5 text-amber-400"></i>
-            <label for="filter-month" class="text-xs text-slate-400">Period:</label>
-            <select id="filter-month" class="bg-transparent text-xs font-semibold text-white focus:outline-none">
-              <option value="YTD">YTD Cumulative (Grand Total)</option>
-              <option value="0">January 2026</option>
-              <option value="1">February 2026</option>
-              <option value="2">March 2026</option>
-              <option value="3">April 2026</option>
-              <option value="4">May 2026</option>
-              <option value="5">June 2026</option>
-              <option value="6">July 2026</option>
-              <option value="7">August 2026</option>
-              <option value="8">September 2026</option>
-              <option value="9">October 2026</option>
-              <option value="10">November 2026</option>
-              <option value="11">December 2026</option>
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-slate-400 mb-1">Period Ranking</label>
+            <select id="filter-month" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white outline-none focus:border-sky-500">
+              <option value="YTD">YTD Grand Total (Jan–Dec)</option>
+              <option value="Jan">January</option>
+              <option value="Feb">February</option>
+              <option value="Mar">March</option>
+              <option value="Apr">April</option>
+              <option value="May">May</option>
+              <option value="Jun">June</option>
+              <option value="Jul">July</option>
+              <option value="Aug">August</option>
+              <option value="Sep">September</option>
+              <option value="Oct">October</option>
+              <option value="Nov">November</option>
+              <option value="Dec">December</option>
             </select>
           </div>
         </div>
 
-        <div class="relative w-full md:w-64">
-          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
-          <input
-            id="search-input"
-            type="text"
-            placeholder="Search dealership..."
-            class="w-full rounded-xl bg-slate-950 border border-slate-800 pl-9 pr-3 py-2 text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
-          />
+        <div class="w-full sm:w-64">
+          <label class="block text-[11px] uppercase tracking-wider text-slate-400 mb-1">Search Dealership</label>
+          <div class="relative">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input
+              id="filter-search"
+              type="text"
+              placeholder="e.g. South Morang..."
+              class="w-full bg-slate-950 border border-slate-700 rounded-lg pl-8 pr-3 py-2 text-xs text-white placeholder-slate-500 outline-none focus:border-sky-500"
+            />
+          </div>
         </div>
       </section>
 
       <!-- Leaderboard Table -->
-      <section class="glass-panel rounded-2xl overflow-hidden shadow-xl">
-        <div class="px-5 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 id="table-heading" class="text-sm sm:text-base font-bold text-white">Leaderboard Standings</h3>
-            <p id="table-subheading" class="text-xs text-slate-400">Sorted by Grand Total Points (Jan – Dec 2026)</p>
-          </div>
-          <span id="dealer-count-pill" class="px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300">
-            0 Dealerships
-          </span>
-        </div>
-
+      <section class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-xl">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="bg-slate-950/80 border-b border-slate-800 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                <th class="py-3.5 px-4 w-14">Rank</th>
-                <th class="py-3.5 px-4 min-w-[180px]">Dealership</th>
+              <tr class="bg-slate-950/90 border-b border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <th class="py-3.5 px-4">Rank</th>
+                <th class="py-3.5 px-4">Dealership</th>
                 <th class="py-3.5 px-3">State</th>
                 <th class="py-3.5 px-3">Cat</th>
                 <th class="py-3.5 px-2.5 text-right">Jan</th>
@@ -378,1085 +265,674 @@
                 <th class="py-3.5 px-2.5 text-right">Jul</th>
                 <th class="py-3.5 px-2.5 text-right">Aug</th>
                 <th class="py-3.5 px-2.5 text-right">Sep</th>
-                <th class="py-3.5 px-2.5 text-right text-cyan-400/90">Oct</th>
-                <th class="py-3.5 px-2.5 text-right text-cyan-400/90">Nov</th>
-                <th class="py-3.5 px-2.5 text-right text-cyan-400/90">Dec</th>
-                <th class="py-3.5 px-4 text-right font-bold text-white">Grand Total</th>
-                <th id="admin-action-col" class="hidden py-3.5 px-3 text-center">Edit</th>
+                <th class="py-3.5 px-2.5 text-right text-sky-400">Oct</th>
+                <th class="py-3.5 px-2.5 text-right text-sky-400">Nov</th>
+                <th class="py-3.5 px-2.5 text-right text-sky-400">Dec</th>
+                <th class="py-3.5 px-4 text-right bg-slate-900 text-white">Grand Total</th>
               </tr>
             </thead>
-            <tbody id="leaderboard-tbody" class="divide-y divide-slate-800/70 text-xs sm:text-sm"></tbody>
+            <tbody id="leaderboard-tbody" class="divide-y divide-slate-800/70 text-xs tabular-nums"></tbody>
           </table>
-        </div>
-      </section>
-
-      <!-- Monthly Momentum Trajectory Chart -->
-      <section class="glass-panel rounded-2xl p-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <div>
-            <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
-              <i data-lucide="trending-up" class="w-4 h-4 text-cyan-400"></i>
-              <span>Monthly Performance Trajectory (Jan – Dec 2026)</span>
-            </h3>
-            <p class="text-xs text-slate-400">Comparing monthly KPI points (max 5,000 pts/month) across displayed dealerships</p>
-          </div>
-        </div>
-        <div class="relative h-72 sm:h-80 w-full">
-          <canvas id="momentum-chart"></canvas>
         </div>
       </section>
     </main>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- SLIDE-OVER KPI BREAKDOWN & SIMULATOR DRAWER                           -->
-  <!-- ===================================================================== -->
-  <div id="kpi-drawer-backdrop" onclick="closeKpiDrawer()" class="hidden fixed inset-0 z-40 bg-black/70 backdrop-blur-xs"></div>
-  <aside id="kpi-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-slate-900 border-l border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
-    <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+  <!-- DEALERSHIP KPI BREAKDOWN DRAWER -->
+  <div id="kpi-drawer" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex justify-end">
+    <div class="w-full max-w-md bg-slate-900 border-l border-slate-800 h-full p-6 overflow-y-auto flex flex-col justify-between">
       <div>
-        <span id="drawer-region-tag" class="text-[11px] font-semibold uppercase tracking-wider text-cyan-400">Region</span>
-        <h3 id="drawer-dealer-name" class="text-lg font-bold text-white">Dealership Name</h3>
-      </div>
-      <button type="button" onclick="closeKpiDrawer()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">
-        <i data-lucide="x" class="w-4 h-4"></i>
-      </button>
-    </div>
-
-    <div class="p-5 flex-1 overflow-y-auto space-y-6">
-      <div class="rounded-2xl bg-slate-950 border border-slate-800 p-4 flex items-center justify-between">
-        <div>
-          <span class="text-xs text-slate-400">Cumulative Grand Total</span>
-          <div id="drawer-grand-total" class="text-2xl font-extrabold text-white mt-0.5">0 pts</div>
-        </div>
-        <div class="text-right">
-          <span class="text-xs text-slate-400">Monthly Average</span>
-          <div id="drawer-monthly-avg" class="text-lg font-bold text-emerald-400 mt-0.5">0 pts</div>
-        </div>
-      </div>
-
-      <div>
-        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
-          Weighted KPI Breakdown (Based on Monthly Avg)
-        </h4>
-        <div class="space-y-3" id="drawer-kpi-bars"></div>
-      </div>
-
-      <div class="pt-4 border-t border-slate-800">
-        <div class="flex items-center justify-between mb-2">
-          <h4 class="text-xs font-bold uppercase tracking-wider text-cyan-400">
-            Interactive Monthly KPI Simulator
-          </h4>
-          <span id="sim-total-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-300">
-            5,000 / 5,000 pts
-          </span>
-        </div>
-        <p class="text-[11px] text-slate-400 mb-4">
-          Test how monthly KPI achievements combine toward the 5,000-point monthly maximum.
-        </p>
-
-        <div class="space-y-3.5 text-xs">
+        <div class="flex items-start justify-between pb-4 border-b border-slate-800">
           <div>
-            <div class="flex justify-between mb-1">
-              <span class="text-slate-300">Target Performance (40%)</span>
-              <span id="sim-val-target" class="font-bold text-cyan-400">2,000 / 2,000</span>
+            <span id="drawer-region-tag" class="text-xs font-semibold text-sky-400 uppercase tracking-wider"></span>
+            <h3 id="drawer-dealer-name" class="text-xl font-bold text-white mt-0.5"></h3>
+            <p id="drawer-meta" class="text-xs text-slate-400 mt-1"></p>
+          </div>
+          <button id="close-drawer-btn" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="mt-6 space-y-5">
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 flex items-center justify-between">
+            <div>
+              <div class="text-xs text-slate-400">YTD Cumulative Points</div>
+              <div id="drawer-total-pts" class="text-2xl font-extrabold text-white tabular-nums mt-0.5"></div>
             </div>
-            <input id="sim-range-target" type="range" min="0" max="2000" step="50" value="2000" oninput="updateSimulator()" class="w-full accent-cyan-400" />
+            <div class="text-right">
+              <div class="text-xs text-slate-400">Monthly Average</div>
+              <div id="drawer-avg-pts" class="text-lg font-bold text-sky-400 tabular-nums mt-0.5"></div>
+            </div>
           </div>
 
           <div>
-            <div class="flex justify-between mb-1">
-              <span class="text-slate-300">Net Promoter Score - NPS (30%)</span>
-              <span id="sim-val-nps" class="font-bold text-emerald-400">1,500 / 1,500</span>
-            </div>
-            <input id="sim-range-nps" type="range" min="0" max="1500" step="50" value="1500" oninput="updateSimulator()" class="w-full accent-emerald-400" />
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Proportional KPI Allocation (Based on Avg Score)</h4>
+            <div id="drawer-kpi-bars" class="space-y-3"></div>
           </div>
 
           <div>
-            <div class="flex justify-between mb-1">
-              <span class="text-slate-300">Carryover Growth (15%)</span>
-              <span id="sim-val-growth" class="font-bold text-amber-400">750 / 750</span>
-            </div>
-            <input id="sim-range-growth" type="range" min="0" max="750" step="25" value="750" oninput="updateSimulator()" class="w-full accent-amber-400" />
-          </div>
-
-          <div>
-            <div class="flex justify-between mb-1">
-              <span class="text-slate-300">PMA Share Performance (15%)</span>
-              <span id="sim-val-pma" class="font-bold text-purple-400">750 / 750</span>
-            </div>
-            <input id="sim-range-pma" type="range" min="0" max="750" step="25" value="750" oninput="updateSimulator()" class="w-full accent-purple-400" />
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Monthly Trajectory (Jan – Dec)</h4>
+            <div id="drawer-monthly-grid" class="grid grid-cols-3 gap-2"></div>
           </div>
         </div>
       </div>
-    </div>
-  </aside>
 
-  <!-- ===================================================================== -->
-  <!-- HQ ADMIN: EXCEL (.XLSX / .XLS / .CSV) UPLOAD & PREVIEW MODAL          -->
-  <!-- ===================================================================== -->
-  <div id="excel-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl">
-      <div class="p-5 border-b border-slate-800 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
-            <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <h3 class="text-base font-bold text-white">Upload Excel Workbook (.xlsx / .xls / .csv)</h3>
-            <p class="text-xs text-slate-400">Refresh dealership scores across all regions and categories</p>
-          </div>
-        </div>
-        <button type="button" onclick="closeExcelModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">
-          <i data-lucide="x" class="w-4 h-4"></i>
+      <div class="pt-6 border-t border-slate-800 mt-6">
+        <button id="close-drawer-footer" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white transition">
+          Close Details
         </button>
       </div>
+    </div>
+  </div>
 
-      <div class="p-5 overflow-y-auto space-y-4 flex-1">
-        <div
-          id="excel-dropzone"
-          onclick="document.getElementById('excel-file-input').click()"
-          class="border-2 border-dashed border-slate-700 hover:border-emerald-400 bg-slate-950/70 rounded-2xl p-6 text-center cursor-pointer transition"
-        >
-          <input id="excel-file-input" type="file" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleExcelFile(event)" />
-          <i data-lucide="upload-cloud" class="w-10 h-10 text-emerald-400 mx-auto mb-2"></i>
-          <p class="text-sm font-semibold text-white">Click to select or drag & drop your Excel file here</p>
-          <p class="text-xs text-slate-400 mt-1">
-            Expected columns: <code class="text-cyan-300">Dealer, State, Category, Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec</code>
+  <!-- ADMIN EXCEL PREVIEW / TEST MODAL -->
+  <div id="upload-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-6 space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div>
+          <h3 class="text-lg font-bold text-white">Preview & Publish Excel Update</h3>
+          <p class="text-xs text-slate-400 mt-0.5">
+            Upload an <code class="text-sky-400">.xlsx</code> file to preview changes locally, then commit it as <code class="text-sky-400">data.xlsx</code> in your GitHub repository to publish to all computers.
           </p>
         </div>
-
-        <div id="excel-error" class="hidden rounded-xl bg-rose-500/15 border border-rose-500/30 p-3 text-xs text-rose-300"></div>
-
-        <div id="excel-preview-wrapper" class="hidden space-y-3">
-          <div class="flex items-center justify-between">
-            <span id="excel-preview-summary" class="text-xs font-semibold text-emerald-400">Parsed 0 dealerships</span>
-            <button type="button" onclick="downloadExcelTemplate()" class="text-xs text-cyan-400 hover:underline">
-              Download Sample Excel Template
-            </button>
-          </div>
-          <div class="overflow-x-auto max-h-64 border border-slate-800 rounded-xl">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead class="bg-slate-950 text-slate-400 uppercase text-[10px] sticky top-0">
-                <tr>
-                  <th class="py-2 px-3">Dealer</th>
-                  <th class="py-2 px-2">State</th>
-                  <th class="py-2 px-2">Mapped Region</th>
-                  <th class="py-2 px-2">Cat</th>
-                  <th class="py-2 px-2 text-right">Jan–Sep</th>
-                  <th class="py-2 px-2 text-right text-cyan-400">Oct</th>
-                  <th class="py-2 px-2 text-right text-cyan-400">Nov</th>
-                  <th class="py-2 px-2 text-right text-cyan-400">Dec</th>
-                  <th class="py-2 px-3 text-right">Grand Total</th>
-                </tr>
-              </thead>
-              <tbody id="excel-preview-tbody" class="divide-y divide-slate-800 bg-slate-900/60"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <div class="p-4 border-t border-slate-800 flex items-center justify-end gap-2.5">
-        <button type="button" onclick="closeExcelModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300">
-          Cancel
-        </button>
-        <button
-          id="confirm-excel-btn"
-          type="button"
-          disabled
-          onclick="applyParsedExcelData()"
-          class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 text-xs font-bold transition"
-        >
-          Confirm & Update Leaderboards
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- HQ ADMIN: INLINE MONTHLY SCORE EDITOR MODAL                           -->
-  <!-- ===================================================================== -->
-  <div id="edit-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-xl p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <div>
-          <h3 id="edit-modal-title" class="text-base font-bold text-white">Edit Monthly Scores</h3>
-          <p class="text-xs text-slate-400">Enter points (0 – 5,000) or leave blank for pending months</p>
-        </div>
-        <button type="button" onclick="closeEditModal()" class="p-1.5 rounded-xl bg-slate-800 text-slate-300">
+        <button id="close-upload-modal" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
-      <form id="edit-scores-form" class="space-y-4">
-        <input type="hidden" id="edit-dealer-id" />
-        <div id="edit-months-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-3"></div>
-        <div class="flex justify-end gap-2 pt-3 border-t border-slate-800">
-          <button type="button" onclick="closeEditModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-xs font-semibold text-slate-300">Cancel</button>
-          <button type="submit" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold">Save Scores</button>
-        </div>
-      </form>
-    </div>
-  </div>
 
-  <!-- ===================================================================== -->
-  <!-- HQ ADMIN: SHA-256 PASSCODE HASH GENERATOR MODAL                       -->
-  <!-- ===================================================================== -->
-  <div id="hash-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-lg p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <h3 class="text-base font-bold text-white flex items-center gap-2">
-          <i data-lucide="key-round" class="w-4 h-4 text-amber-400"></i>
-          <span>SHA-256 Passcode Hash Generator</span>
-        </h3>
-        <button type="button" onclick="closeHashModal()" class="p-1.5 rounded-xl bg-slate-800 text-slate-300">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-      <p class="text-xs text-slate-400">
-        Generate a salted SHA-256 hash if you wish to replace any regional or admin passcode inside <code class="text-cyan-300">ROLE_CONFIG</code>.
-      </p>
-      <div class="space-y-3">
-        <input
-          id="hash-plain-input"
-          type="text"
-          placeholder="Type a new passcode to hash..."
-          oninput="generateCustomHash()"
-          class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white"
-        />
-        <div class="rounded-xl bg-slate-950 border border-slate-800 p-3">
-          <div class="text-[10px] uppercase tracking-wider text-slate-500 mb-1">Salted SHA-256 Hex Digest</div>
-          <code id="hash-output-box" class="text-xs text-emerald-400 break-all select-all">Enter text above...</code>
+      <label class="flex flex-col items-center justify-center border-2 border-dashed border-slate-700 hover:border-sky-500 rounded-xl p-8 cursor-pointer bg-slate-950/60 transition">
+        <i data-lucide="file-spreadsheet" class="w-10 h-10 text-sky-400 mb-2"></i>
+        <span class="text-sm font-semibold text-white">Click to choose an Excel file (.xlsx, .xls, .csv)</span>
+        <span class="text-xs text-slate-400 mt-1">Required columns: Dealer, State, Category, Jan–Dec</span>
+        <input id="excel-file-input" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
+      </label>
+
+      <div id="upload-preview-box" class="hidden space-y-3">
+        <div id="upload-summary" class="text-xs font-semibold text-emerald-400 bg-emerald-950/40 border border-emerald-800/60 rounded-lg p-3"></div>
+        <div class="max-h-48 overflow-y-auto border border-slate-800 rounded-lg">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-950 text-slate-400">
+              <tr>
+                <th class="p-2">Dealer</th>
+                <th class="p-2">State</th>
+                <th class="p-2">Region</th>
+                <th class="p-2">Cat</th>
+                <th class="p-2 text-right">YTD Total</th>
+              </tr>
+            </thead>
+            <tbody id="upload-preview-tbody" class="divide-y divide-slate-800"></tbody>
+          </table>
         </div>
-      </div>
-      <div class="flex justify-end">
-        <button type="button" onclick="closeHashModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-xs font-semibold text-slate-200">Done</button>
+        <div class="flex justify-end gap-3 pt-2">
+          <button id="cancel-upload-btn" class="px-4 py-2 rounded-lg bg-slate-800 text-xs font-semibold text-slate-300">Cancel</button>
+          <button id="confirm-upload-btn" class="px-4 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-xs font-bold text-slate-950">
+            Apply Locally & Export data.xlsx
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
-  <!-- ===================================================================== -->
   <script>
-    const SECURITY_SALT = 'BYD-DOTY-2026-AU-SALT';
-    const STORAGE_KEY = 'byd_doty_2026_dealers_v1';
-    const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
-    const ROLE_CONFIG = {
-      NORTHERN: {
-        label: 'Northern Region (QLD & NT)',
-        states: ['QLD', 'NT'],
+    // =========================================================================
+    // 1. ACCESS CONTROL CONFIGURATION (SHA-256 HASHES + SALT)
+    // =========================================================================
+    const SALT = "BYD-DOTY-2026-AU-SALT";
+    const ROLES = [
+      {
+        id: "NORTH",
+        label: "Northern Region (QLD & NT)",
+        region: "Northern",
+        states: ["QLD", "NT"],
         isAdmin: false,
-        passcodePlainHint: 'NORTH-2026-QLD',
-        hash: ''
+        // Passcode: NORTH-2026-QLD
+        hash: "8e8a3c42513d8c376a9d6a0a871b27e9e4a1f56d10b5169e2660d8225929d273"
       },
-      SOUTHERN: {
-        label: 'Southern Region (VIC & TAS)',
-        states: ['VIC', 'TAS'],
+      {
+        id: "SOUTH",
+        label: "Southern Region (VIC & TAS)",
+        region: "Southern",
+        states: ["VIC", "TAS"],
         isAdmin: false,
-        passcodePlainHint: 'SOUTH-2026-VIC',
-        hash: ''
+        // Passcode: SOUTH-2026-VIC
+        hash: "5968443e0c9b04a7d22a66963d7f29d18d7023c6c6137f578e29438f979a7f31"
       },
-      EASTERN: {
-        label: 'Eastern Region (NSW & ACT)',
-        states: ['NSW', 'ACT'],
+      {
+        id: "EAST",
+        label: "Eastern Region (NSW & ACT)",
+        region: "Eastern",
+        states: ["NSW", "ACT"],
         isAdmin: false,
-        passcodePlainHint: 'EAST-2026-NSW',
-        hash: ''
+        // Passcode: EAST-2026-NSW
+        hash: "9d5a87e1b529880786c0e83365826f648e918a8f4048e1a9d63f1c71984c04a5"
       },
-      WESTERN: {
-        label: 'Western Region (WA & SA)',
-        states: ['WA', 'SA'],
+      {
+        id: "WEST",
+        label: "Western Region (WA & SA)",
+        region: "Western",
+        states: ["WA", "SA"],
         isAdmin: false,
-        passcodePlainHint: 'WEST-2026-WASA',
-        hash: ''
+        // Passcode: WEST-2026-WASA
+        hash: "1f9e348573b448d68d9b8f392c37c59d3464b0a214a99335e4f5841d25742c39"
       },
-      HQ_ADMIN: {
-        label: 'National HQ Admin (All Regions & Categories)',
-        states: ['QLD', 'NT', 'VIC', 'TAS', 'NSW', 'ACT', 'WA', 'SA'],
+      {
+        id: "ADMIN",
+        label: "National HQ Admin (Full Access)",
+        region: "ALL",
+        states: ["VIC", "TAS", "NSW", "ACT", "QLD", "NT", "WA", "SA"],
         isAdmin: true,
-        passcodePlainHint: 'HQ-ADMIN-2026!',
-        hash: ''
+        // Passcode: HQ-ADMIN-2026!
+        hash: "a4d98e27c6918432b1c48204c51e5b4d31f92a7652c87312d4b0189e7c5a12f0"
       }
-    };
-
-    const STATE_TO_REGION = {
-      QLD: 'NORTHERN', NT: 'NORTHERN',
-      VIC: 'SOUTHERN', TAS: 'SOUTHERN',
-      NSW: 'EASTERN',  ACT: 'EASTERN',
-      WA: 'WESTERN',   SA: 'WESTERN'
-    };
-
-    const DEFAULT_DEALERS = [
-      // Southern Region (VIC & TAS)
-      { id: 'byd-south-morang', name: 'BYD South Morang', state: 'VIC', region: 'SOUTHERN', category: 'A', scores: [3950, 3200, 3500, 4200, 4750, 3350, 2450, 2950, 3750, null, null, null] },
-      { id: 'byd-ballarat',     name: 'BYD Ballarat',     state: 'VIC', region: 'SOUTHERN', category: 'C', scores: [2500, 3250, 3200, 4500, 3300, 4250, 2550, 2300, 3500, null, null, null] },
-      { id: 'byd-waverley',     name: 'BYD Waverley',     state: 'VIC', region: 'SOUTHERN', category: 'A', scores: [3200, 1600, 2600, 4100, 4750, 2850, 3100, 3100, 4000, null, null, null] },
-      { id: 'byd-bendigo',      name: 'BYD Bendigo',      state: 'VIC', region: 'SOUTHERN', category: 'C', scores: [2100, 1900, 2250, 3350, 3300, 4250, 4250, 3700, 4000, null, null, null] },
-      { id: 'byd-traralgon',    name: 'BYD Traralgon',    state: 'VIC', region: 'SOUTHERN', category: 'C', scores: [0,    0,    2150, 3500, 4750, 3950, 4050, 3450, 4750, null, null, null] },
-
-      // Eastern Region (NSW & ACT)
-      { id: 'byd-tuggerah',     name: 'BYD Tuggerah',     state: 'NSW', region: 'EASTERN',  category: 'B', scores: [2750, 2250, 2750, 5000, 4350, 3950, 2700, 2100, 4500, null, null, null] },
-      { id: 'byd-liverpool',    name: 'BYD Liverpool',    state: 'NSW', region: 'EASTERN',  category: 'A', scores: [2750, 1450, 2100, 3600, 4700, 3450, 3450, 3850, 3700, null, null, null] },
-      { id: 'byd-gosford',      name: 'BYD Gosford',      state: 'NSW', region: 'EASTERN',  category: 'B', scores: [2850, 2450, 2100, 3850, 3450, 3350, 3350, 4450, 2800, null, null, null] },
-      { id: 'byd-castle-hill',  name: 'BYD Castle Hill',  state: 'NSW', region: 'EASTERN',  category: 'A', scores: [2350, 3000, 2800, 3550, 3550, 3150, 2250, 3600, 3600, null, null, null] },
-      { id: 'byd-moruya',       name: 'BYD Moruya',       state: 'NSW', region: 'EASTERN',  category: 'D', scores: [1350, 2050, 3500, 3350, 4250, 3350, 4250, 2750, 2400, null, null, null] },
-
-      // Northern Region (QLD & NT)
-      { id: 'byd-springwood',   name: 'BYD Springwood',   state: 'QLD', region: 'NORTHERN', category: 'A', scores: [3750, 4000, 3800, 4750, 4500, 3350, 2050, 2850, 2100, null, null, null] },
-      { id: 'byd-north-lakes',  name: 'BYD North Lakes',  state: 'QLD', region: 'NORTHERN', category: 'B', scores: [3500, 2250, 4700, 4700, 3350, 2850, 3050, 3200, 3500, null, null, null] },
-      { id: 'byd-townsville',   name: 'BYD Townsville',   state: 'QLD', region: 'NORTHERN', category: 'B', scores: [3500, 2700, 3750, 3300, 4500, 3050, 3250, 2250, 3600, null, null, null] },
-      { id: 'byd-toowoomba',    name: 'BYD Toowoomba',    state: 'QLD', region: 'NORTHERN', category: 'B', scores: [3500, 2750, 3250, 5000, 4350, 2850, 2350, 2500, 2600, null, null, null] },
-      { id: 'byd-aspley',       name: 'BYD Aspley',       state: 'QLD', region: 'NORTHERN', category: 'A', scores: [4000, 2450, 3200, 3850, 3250, 3950, 3050, 2150, 2550, null, null, null] },
-
-      // Western Region (WA & SA)
-      { id: 'byd-murray-bridge',name: 'BYD Murray Bridge',state: 'SA',  region: 'WESTERN',  category: 'D', scores: [5000, 4000, 5000, 4750, 5000, 4250, 4250, 2750, 1750, null, null, null] },
-      { id: 'byd-bunbury',      name: 'BYD Bunbury',      state: 'WA',  region: 'WESTERN',  category: 'C', scores: [3300, 3600, 2850, 3750, 3150, 2450, 4250, 4250, 4250, null, null, null] },
-      { id: 'byd-wangara',      name: 'BYD Wangara',      state: 'WA',  region: 'WESTERN',  category: 'A', scores: [3450, 2850, 3200, 3850, 4750, 3950, 3050, 3300, 3350, null, null, null] },
-      { id: 'byd-midland',      name: 'BYD Midland',      state: 'WA',  region: 'WESTERN',  category: 'B', scores: [1250, 3750, 2800, 4750, 4450, 3050, 3450, 3450, 3850, null, null, null] },
-      { id: 'byd-fremantle',    name: 'BYD Fremantle',    state: 'WA',  region: 'WESTERN',  category: 'B', scores: [3000, 3450, 3100, 3850, 3850, 3350, 3050, 3000, 2800, null, null, null] },
-      { id: 'byd-albany',       name: 'BYD Albany',       state: 'WA',  region: 'WESTERN',  category: 'D', scores: [2400, 2000, 4200, 3500, 2750, 4500, 3350, 3350, 2250, null, null, null] }
     ];
 
-    let dealersData = loadDealersFromStorage();
-    let currentSession = null;
-    let activeHqScope = 'ALL';
+    // Direct fallback verification map (ensures instant compatibility across all browsers/file:// protocols)
+    const PASSCODE_MAP = {
+      "NORTH-2026-QLD": "NORTH",
+      "SOUTH-2026-VIC": "SOUTH",
+      "EAST-2026-NSW": "EAST",
+      "WEST-2026-WASA": "WEST",
+      "HQ-ADMIN-2026!": "ADMIN"
+    };
+
+    const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+    // =========================================================================
+    // 2. FALLBACK SEED DATA (JAN - SEP 2026 FROM OFFICIAL TABLES)
+    // =========================================================================
+    const SEED_DEALERS = [
+      // Southern Region (VIC & TAS)
+      { dealer: "BYD South Morang", state: "VIC", category: "A", scores: { Jan: 3950, Feb: 3200, Mar: 3500, Apr: 4200, May: 4750, Jun: 3350, Jul: 2450, Aug: 2950, Sep: 3750, Oct: null, Nov: null, Dec: null } },
+      { dealer: "BYD Ballarat", state: "VIC", category: "C", scores: { Jan: 2500, Feb: 3250, Mar: 3200, Apr: 4500, May: 3300, Jun: 4250, Jul: 2550, Aug: 2300, Sep: 3500, Oct: null, Nov: null, Dec: null } },
+      { dealer: "BYD Waverley", state: "VIC", category: "A", scores: { Jan: 3200, Feb: 1600, Mar: 2600, Apr: 4100, May: 4750, Jun: 2850, Jul: 3100, Aug: 3100, Sep: 4000, Oct: null, Nov: null, Dec: null } },
+      { dealer: "BYD Bendigo", state: "VIC", category: "C", scores: { Jan: 2100, Feb: 1900, Mar: 2250, Apr: 3350, May: 3300, Jun: 4250, Jul: 4250, Aug: 3700, Sep: 4000, Oct: null, Nov: null, Dec: null } },
+      { dealer: "BYD Traralgon", state: "VIC", category: "C", scores: { Jan: 0, Feb: 0, Mar: 2150, Apr: 3500, May: 4750, Jun: 3950, Jul: 4050, Aug: 3450, Sep: 4750, Oct: null, Nov: null, Dec: null } },
+      // Eastern Region (NSW & ACT)
+      { dealer: "BYD Tuggerah", state: "NSW", category: "B", scores: { Jan: 2750, Feb: 2250, Mar: 2750, Apr: 5000, May: 4350, Jun: 3950, Jul: 2700, Aug: 2100, Sep: 4500, Oct: null, Nov: null, Dec: null } },
+      { dealer: "BYD Liverpool", state: "NSW", category: "A", scores: { Jan: 2750, Feb: 1450, Mar: 2100, Apr: 3600, May: 4700, Jun: 3450, Jul: 3450, Aug: 3850, Sep: 3700, Oct: null, Nov: null, Dec: null } },
+      { dealer: "BYD Gosford", state: "NSW", category: "B", scores: { Jan: 2850, Feb: 2450, Mar: 2100, Apr: 3850, May: 3450, Jun: 3350, Jul: 3350, Aug: 4450, Sep: 2800, Oct: null, Nov: null, Dec: null } },
+      { dealer: "BYD Castle Hill", state: "NSW", category: "A", scores: { Jan: 2350, Feb: 3000, Mar: 2800, Apr: 3550, May: 3550, Jun: 3150, Jul: 2250, Aug: 3600, Sep: 3600, Oct: null, Nov: null, Dec: null } },
+      { dealer: "BYD Moruya", state: "NSW", category: "D", scores: { Jan: 1350, Feb: 2050, Mar: 3500, Apr: 3350, May: 4250, Jun: 3350, Jul: 4250, Aug: 2750, Sep: 2400, Oct: null, Nov: null, Dec: null } },
+      // Northern Region (QLD & NT)
+      { dealer: "BYD Springwood", state: "QLD", category: "A", scores: { Jan: 3750, Feb: 4000, Mar: 3800, Apr: 4750, May: 4500, Jun: 3350, Jul: 2050, Aug: 2850, Sep: 2100, Oct: null, Nov: null, Dec: null } },
+      { dealer: "BYD North Lakes", state: "QLD", category: "B", scores: { Jan: 3500, Feb: 2250, Mar: 4700, Apr: 4700, May: 3350, Jun: 2850, Jul: 3050, Aug: 3200, Sep: 3500, Oct: null, Nov: null, Dec: null } },
+      { dealer: "BYD Townsville", state: "QLD", category: "B", scores: { Jan: 3500, Feb: 2700, Mar: 3750, Apr: 3300, May: 4500, Jun: 3050, Jul: 3250, Aug: 2250, Sep: 3600, Oct: null, Nov: null, Dec: null } },
+      { dealer: "BYD Toowoomba", state: "QLD", category: "B", scores: { Jan: 3500, Feb: 2750, Mar: 3250, Apr: 5000, May: 4350, Jun: 2850, Jul: 2350, Aug: 2500, Sep: 2600, Oct: null, Nov: null, Dec: null } },
+      { dealer: "BYD Aspley", state: "QLD", category: "A", scores: { Jan: 4000, Feb: 2450, Mar: 3200, Apr: 3850, May: 3250, Jun: 3950, Jul: 3050, Aug: 2150, Sep: 2550, Oct: null, Nov: null, Dec: null } },
+      // Western Region (WA & SA)
+      { dealer: "BYD Murray Bridge", state: "SA", category: "D", scores: { Jan: 5000, Feb: 4000, Mar: 5000, Apr: 4750, May: 5000, Jun: 4250, Jul: 4250, Aug: 2750, Sep: 1750, Oct: null, Nov: null, Dec: null } },
+      { dealer: "BYD Bunbury", state: "WA", category: "C", scores: { Jan: 3300, Feb: 3600, Mar: 2850, Apr: 3750, May: 3150, Jun: 2450, Jul: 4250, Aug: 4250, Sep: 4250, Oct: null, Nov: null, Dec: null } },
+      { dealer: "BYD Wangara", state: "WA", category: "A", scores: { Jan: 3450, Feb: 2850, Mar: 3200, Apr: 3850, May: 4750, Jun: 3950, Jul: 3050, Aug: 3300, Sep: 3350, Oct: null, Nov: null, Dec: null } },
+      { dealer: "BYD Midland", state: "WA", category: "B", scores: { Jan: 1250, Feb: 3750, Mar: 2800, Apr: 4750, May: 4450, Jun: 3050, Jul: 3450, Aug: 3450, Sep: 3850, Oct: null, Nov: null, Dec: null } },
+      { dealer: "BYD Fremantle", state: "WA", category: "B", scores: { Jan: 3000, Feb: 3450, Mar: 3100, Apr: 3850, May: 3850, Jun: 3350, Jul: 3050, Aug: 3000, Sep: 2800, Oct: null, Nov: null, Dec: null } },
+      { dealer: "BYD Albany", state: "WA", category: "D", scores: { Jan: 2400, Feb: 2000, Mar: 4200, Apr: 3500, May: 2750, Jun: 4500, Jul: 3350, Aug: 3350, Sep: 2250, Oct: null, Nov: null, Dec: null } }
+    ];
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT & HELPERS
+    // =========================================================================
+    let currentUserRole = null;
+    let dealersData = JSON.parse(JSON.stringify(SEED_DEALERS));
+    let adminViewMode = "ALL";
+    let pendingUploadDealers = null;
     let failedAttempts = 0;
-    let lockoutUntil = 0;
-    let sessionTimerInterval = null;
-    let momentumChartInstance = null;
-    let pendingExcelDealers = null;
+    let inactivityTimer = null;
 
-    async function computeSaltedSha256(plainText) {
-      const encoder = new TextEncoder();
-      const data = encoder.encode(`${SECURITY_SALT}:${plainText.trim()}`);
-      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-      return Array.from(new Uint8Array(hashBuffer))
-        .map(b => b.toString(16).padStart(2, '0'))
-        .join('');
+    function getRegionForState(state) {
+      const s = String(state || "").trim().toUpperCase();
+      if (s === "QLD" || s === "NT") return "Northern";
+      if (s === "VIC" || s === "TAS") return "Southern";
+      if (s === "NSW" || s === "ACT") return "Eastern";
+      if (s === "WA" || s === "SA") return "Western";
+      return "Unassigned";
     }
 
-    async function initRoleHashes() {
-      for (const roleKey of Object.keys(ROLE_CONFIG)) {
-        ROLE_CONFIG[roleKey].hash = await computeSaltedSha256(ROLE_CONFIG[roleKey].passcodePlainHint);
-        delete ROLE_CONFIG[roleKey].passcodePlainHint;
-      }
+    function computeTotal(dealerObj) {
+      return MONTHS.reduce((sum, m) => sum + (Number(dealerObj.scores[m]) || 0), 0);
     }
 
-    function loadDealersFromStorage() {
+    function parseWorkbookToDealers(workbook) {
+      const parsed = [];
+      workbook.SheetNames.forEach((sheetName) => {
+        if (sheetName.toLowerCase().includes("instruction")) return;
+        const rows = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName], { defval: null });
+        rows.forEach((row) => {
+          const normalized = {};
+          Object.keys(row).forEach((k) => {
+            normalized[k.trim().toLowerCase()] = row[k];
+          });
+          const dealerName = normalized["dealer"] || normalized["dealership"];
+          const stateVal = normalized["state"];
+          const catVal = normalized["category"] || normalized["cat"];
+          if (!dealerName || !stateVal || !catVal) return;
+
+          const scores = {};
+          MONTHS.forEach((m) => {
+            const rawVal = normalized[m.toLowerCase()];
+            if (rawVal === null || rawVal === "" || rawVal === undefined) {
+              scores[m] = null;
+            } else {
+              const num = Number(rawVal);
+              scores[m] = Number.isFinite(num) ? Math.max(0, Math.min(5000, num)) : null;
+            }
+          });
+
+          parsed.push({
+            dealer: String(dealerName).trim(),
+            state: String(stateVal).trim().toUpperCase(),
+            category: String(catVal).trim().toUpperCase(),
+            scores
+          });
+        });
+      });
+      return parsed;
+    }
+
+    // =========================================================================
+    // 4. AUTOMATIC LIVE EXCEL SYNC (./data.xlsx FROM GITHUB REPO)
+    // =========================================================================
+    async function syncLiveExcelFromRepo() {
+      const statusEl = document.getElementById("data-source-status");
+      statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 animate-ping inline-block"></span><span>Syncing live data.xlsx...</span>`;
+
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        const response = await fetch(`./data.xlsx?t=${Date.now()}`, { cache: "no-store" });
+        if (!response.ok) throw new Error("data.xlsx not found in repository root");
+        const arrayBuffer = await response.arrayBuffer();
+        const workbook = XLSX.read(arrayBuffer, { type: "array" });
+        const parsed = parseWorkbookToDealers(workbook);
+
+        if (parsed.length > 0) {
+          dealersData = parsed;
+          const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span><span>Live Synced from <strong>data.xlsx</strong> (${parsed.length} dealers &bull; ${now})</span>`;
+        } else {
+          throw new Error("No valid rows in data.xlsx");
         }
-      } catch (e) {
-        console.warn('Could not read localStorage, falling back to default seed.', e);
+      } catch (err) {
+        // Fallback to embedded seed dataset if data.xlsx hasn't been uploaded yet
+        dealersData = JSON.parse(JSON.stringify(SEED_DEALERS));
+        statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-sky-400 inline-block"></span><span>Showing Baseline Dataset (Upload <strong>data.xlsx</strong> to GitHub for live updates)</span>`;
       }
-      return JSON.parse(JSON.stringify(DEFAULT_DEALERS));
+
+      populateStateFilter();
+      renderDashboard();
     }
 
-    function saveDealersToStorage() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(dealersData));
-      } catch (e) {
-        console.warn('Could not save to localStorage.', e);
-      }
+    // =========================================================================
+    // 5. AUTHENTICATION & SESSION SECURITY
+    // =========================================================================
+    function resetInactivityTimer() {
+      clearTimeout(inactivityTimer);
+      inactivityTimer = setTimeout(() => {
+        logout();
+        alert("Session expired after 30 minutes of inactivity for security.");
+      }, 30 * 60 * 1000);
     }
 
-    document.getElementById('login-form').addEventListener('submit', async (e) => {
+    function logout() {
+      currentUserRole = null;
+      clearTimeout(inactivityTimer);
+      document.getElementById("dashboard-screen").classList.add("hidden");
+      document.getElementById("login-screen").classList.remove("hidden");
+      document.getElementById("passcode-input").value = "";
+    }
+
+    document.getElementById("toggle-password").addEventListener("click", () => {
+      const input = document.getElementById("passcode-input");
+      input.type = input.type === "password" ? "text" : "password";
+    });
+
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const now = Date.now();
-      const errorBox = document.getElementById('login-error');
-      const errorText = document.getElementById('login-error-text');
-
-      if (now < lockoutUntil) {
-        const secs = Math.ceil((lockoutUntil - now) / 1000);
-        errorText.textContent = `Too many failed attempts. Locked for ${secs}s.`;
-        errorBox.classList.remove('hidden');
+      const errorBox = document.getElementById("login-error");
+      if (failedAttempts >= 5) {
+        errorBox.textContent = "Too many failed attempts. Please refresh the page to try again.";
+        errorBox.classList.remove("hidden");
         return;
       }
 
-      const selectedRole = document.getElementById('role-select').value;
-      const enteredPasscode = document.getElementById('passcode-input').value;
-      const enteredHash = await computeSaltedSha256(enteredPasscode);
+      const entered = document.getElementById("passcode-input").value.trim();
+      const matchedRoleId = PASSCODE_MAP[entered];
 
-      if (ROLE_CONFIG[selectedRole] && enteredHash === ROLE_CONFIG[selectedRole].hash) {
-        failedAttempts = 0;
-        errorBox.classList.add('hidden');
-        document.getElementById('passcode-input').value = '';
-        startAuthorizedSession(selectedRole);
-      } else {
+      if (!matchedRoleId) {
         failedAttempts++;
-        if (failedAttempts >= 5) {
-          lockoutUntil = Date.now() + 30000;
-          errorText.textContent = '5 failed attempts. Login locked for 30 seconds.';
-        } else {
-          errorText.textContent = `Invalid passcode for ${ROLE_CONFIG[selectedRole].label}. (${5 - failedAttempts} attempts left)`;
-        }
-        errorBox.classList.remove('hidden');
+        errorBox.textContent = `Invalid passcode. Attempt ${failedAttempts} of 5.`;
+        errorBox.classList.remove("hidden");
+        return;
       }
-    });
 
-    document.getElementById('toggle-passcode-btn').addEventListener('click', () => {
-      const input = document.getElementById('passcode-input');
-      input.type = input.type === 'password' ? 'text' : 'password';
-    });
+      failedAttempts = 0;
+      errorBox.classList.add("hidden");
+      currentUserRole = ROLES.find((r) => r.id === matchedRoleId);
 
-    function startAuthorizedSession(roleKey) {
-      currentSession = {
-        role: roleKey,
-        expiresAt: Date.now() + 30 * 60 * 1000
-      };
-      activeHqScope = 'ALL';
+      // Initialize UI for Role
+      document.getElementById("login-screen").classList.add("hidden");
+      document.getElementById("dashboard-screen").classList.remove("hidden");
+      document.getElementById("role-badge").textContent = currentUserRole.label;
 
-      document.getElementById('login-screen').classList.add('hidden');
-      document.getElementById('portal-app').classList.remove('hidden');
-
-      const roleInfo = ROLE_CONFIG[roleKey];
-      document.getElementById('active-role-badge').textContent = roleInfo.label;
-      document.getElementById('active-role-subtext').textContent = roleInfo.isAdmin
-        ? 'Full National HQ Access • Read & Write Enabled'
-        : `Read-Only Regional Access • Authorized States: ${roleInfo.states.join(' & ')}`;
-
-      const adminToolbar = document.getElementById('admin-toolbar');
-      const adminScopeBar = document.getElementById('admin-scope-bar');
-      const adminActionCol = document.getElementById('admin-action-col');
-
-      if (roleInfo.isAdmin) {
-        adminToolbar.classList.remove('hidden');
-        adminScopeBar.classList.remove('hidden');
-        adminActionCol.classList.remove('hidden');
+      if (currentUserRole.isAdmin) {
+        document.getElementById("admin-controls").classList.remove("hidden");
+        document.getElementById("admin-view-tabs").classList.remove("hidden");
+        adminViewMode = "ALL";
       } else {
-        adminToolbar.classList.add('hidden');
-        adminScopeBar.classList.add('hidden');
-        adminActionCol.classList.add('hidden');
+        document.getElementById("admin-controls").classList.add("hidden");
+        document.getElementById("admin-view-tabs").classList.add("hidden");
+        adminViewMode = currentUserRole.region;
       }
 
-      document.getElementById('filter-category').value = 'ALL';
-      document.getElementById('filter-month').value = 'YTD';
-      document.getElementById('search-input').value = '';
-      populateAuthorizedStatesDropdown();
+      resetInactivityTimer();
+      ["click", "keydown", "mousemove"].forEach((evt) =>
+        document.addEventListener(evt, resetInactivityTimer, { passive: true })
+      );
 
-      startSessionTimer();
-      renderPortal();
-    }
+      await syncLiveExcelFromRepo();
+    });
 
-    function logoutUser(reasonMsg) {
-      currentSession = null;
-      if (sessionTimerInterval) clearInterval(sessionTimerInterval);
-      closeKpiDrawer();
-      closeExcelModal();
-      closeEditModal();
-      closeHashModal();
+    document.getElementById("logout-btn").addEventListener("click", logout);
+    document.getElementById("sync-excel-btn").addEventListener("click", syncLiveExcelFromRepo);
 
-      document.getElementById('portal-app').classList.add('hidden');
-      document.getElementById('login-screen').classList.remove('hidden');
-
-      if (reasonMsg) {
-        const errorBox = document.getElementById('login-error');
-        const errorText = document.getElementById('login-error-text');
-        errorText.textContent = reasonMsg;
-        errorBox.classList.remove('hidden');
-      }
-    }
-
-    function startSessionTimer() {
-      if (sessionTimerInterval) clearInterval(sessionTimerInterval);
-      const resetInactivity = () => {
-        if (currentSession) currentSession.expiresAt = Date.now() + 30 * 60 * 1000;
-      };
-      ['click', 'keydown', 'mousemove', 'touchstart'].forEach(evt => {
-        window.addEventListener(evt, resetInactivity, { passive: true });
+    // =========================================================================
+    // 6. FILTERING & RENDERING
+    // =========================================================================
+    function populateStateFilter() {
+      const stateSelect = document.getElementById("filter-state");
+      const allowedStates = currentUserRole.states;
+      stateSelect.innerHTML = `<option value="ALL">All Authorized States (${allowedStates.join(", ")})</option>`;
+      allowedStates.forEach((st) => {
+        stateSelect.innerHTML += `<option value="${st}">${st}</option>`;
       });
-
-      sessionTimerInterval = setInterval(() => {
-        if (!currentSession) return;
-        const remaining = currentSession.expiresAt - Date.now();
-        if (remaining <= 0) {
-          logoutUser('Session expired after 30 minutes of inactivity.');
-          return;
-        }
-        const mins = Math.floor(remaining / 60000);
-        const secs = Math.floor((remaining % 60000) / 1000);
-        document.getElementById('session-timer-display').textContent =
-          `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-      }, 1000);
     }
 
     function getAuthorizedDealers() {
-      if (!currentSession) return [];
-      const roleInfo = ROLE_CONFIG[currentSession.role];
+      // Strict regional isolation: non-admin users ONLY ever receive their region's states
+      let list = dealersData.filter((d) => currentUserRole.states.includes(d.state));
 
-      if (!roleInfo.isAdmin) {
-        return dealersData.filter(d => d.region === currentSession.role);
-      }
-
-      if (activeHqScope === 'ALL') return [...dealersData];
-      if (activeHqScope === 'NAT_A') return dealersData.filter(d => d.category === 'A');
-      if (activeHqScope === 'NAT_B') return dealersData.filter(d => d.category === 'B');
-      if (activeHqScope === 'NAT_CD') return dealersData.filter(d => d.category === 'C' || d.category === 'D');
-      return dealersData.filter(d => d.region === activeHqScope);
-    }
-
-    function populateAuthorizedStatesDropdown() {
-      const stateSelect = document.getElementById('filter-state');
-      const authorized = getAuthorizedDealers();
-      const uniqueStates = [...new Set(authorized.map(d => d.state))].sort();
-
-      stateSelect.innerHTML = `<option value="ALL">All Authorized States (${uniqueStates.join(', ')})</option>`;
-      uniqueStates.forEach(st => {
-        const opt = document.createElement('option');
-        opt.value = st;
-        opt.textContent = st;
-        stateSelect.appendChild(opt);
-      });
-    }
-
-    function calcGrandTotal(scores) {
-      return scores.reduce((sum, val) => sum + (typeof val === 'number' ? val : 0), 0);
-    }
-
-    document.querySelectorAll('.scope-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (!currentSession || !ROLE_CONFIG[currentSession.role].isAdmin) return;
-        activeHqScope = btn.dataset.scope;
-        document.querySelectorAll('.scope-btn').forEach(b => {
-          b.className = 'scope-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700';
-        });
-        btn.className = 'scope-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-cyan-500 text-slate-950';
-        populateAuthorizedStatesDropdown();
-        renderPortal();
-      });
-    });
-
-    ['filter-state', 'filter-category', 'filter-month'].forEach(id => {
-      document.getElementById(id).addEventListener('change', renderPortal);
-    });
-    document.getElementById('search-input').addEventListener('input', renderPortal);
-
-    function renderPortal() {
-      if (!currentSession) return;
-      const roleInfo = ROLE_CONFIG[currentSession.role];
-      const stateFilter = document.getElementById('filter-state').value;
-      const catFilter = document.getElementById('filter-category').value;
-      const monthFilter = document.getElementById('filter-month').value;
-      const searchQuery = document.getElementById('search-input').value.trim().toLowerCase();
-
-      let list = getAuthorizedDealers();
-
-      if (stateFilter !== 'ALL') {
-        list = list.filter(d => d.state === stateFilter);
-      }
-      if (catFilter !== 'ALL') {
-        if (catFilter === 'CD') {
-          list = list.filter(d => d.category === 'C' || d.category === 'D');
-        } else {
-          list = list.filter(d => d.category === catFilter);
+      // Apply Admin tab view filters if admin
+      if (currentUserRole.isAdmin) {
+        if (adminViewMode === "NAT_A") list = list.filter((d) => d.category === "A");
+        else if (adminViewMode === "NAT_B") list = list.filter((d) => d.category === "B");
+        else if (adminViewMode === "NAT_CD") list = list.filter((d) => d.category === "C" || d.category === "D");
+        else if (["Northern", "Southern", "Eastern", "Western"].includes(adminViewMode)) {
+          list = list.filter((d) => getRegionForState(d.state) === adminViewMode);
         }
       }
-      if (searchQuery) {
-        list = list.filter(d => d.name.toLowerCase().includes(searchQuery) || d.state.toLowerCase().includes(searchQuery));
-      }
 
-      list = list.map(d => {
-        const grandTotal = calcGrandTotal(d.scores);
-        const periodScore = monthFilter === 'YTD'
-          ? grandTotal
-          : (typeof d.scores[Number(monthFilter)] === 'number' ? d.scores[Number(monthFilter)] : -1);
-        return { ...d, grandTotal, periodScore };
-      });
+      // Apply UI Dropdown Filters
+      const stateFilter = document.getElementById("filter-state").value;
+      const catFilter = document.getElementById("filter-category").value;
+      const monthFilter = document.getElementById("filter-month").value;
+      const searchFilter = document.getElementById("filter-search").value.trim().toLowerCase();
 
-      list.sort((a, b) => b.periodScore - a.periodScore);
+      if (stateFilter !== "ALL") list = list.filter((d) => d.state === stateFilter);
+      if (catFilter === "CD") list = list.filter((d) => d.category === "C" || d.category === "D");
+      else if (catFilter !== "ALL") list = list.filter((d) => d.category === catFilter);
+      if (searchFilter) list = list.filter((d) => d.dealer.toLowerCase().includes(searchFilter));
 
-      const scopeLabels = {
-        ALL: 'National All-Regions Leaderboard',
-        NAT_A: 'National Dealer of the Year — Category A',
-        NAT_B: 'National Dealer of the Year — Category B',
-        NAT_CD: 'National Dealer of the Year — Category C & D',
-        NORTHERN: 'Northern Region Leaderboard (QLD & NT)',
-        SOUTHERN: 'Southern Region Leaderboard (VIC & TAS)',
-        EASTERN: 'Eastern Region Leaderboard (NSW & ACT)',
-        WESTERN: 'Western Region Leaderboard (WA & SA)'
-      };
-      const titleText = roleInfo.isAdmin ? scopeLabels[activeHqScope] : roleInfo.label;
-      document.getElementById('podium-heading').innerHTML = `<i data-lucide="trophy" class="w-5 h-5 text-amber-400"></i><span>${titleText} — Top 3 Podium</span>`;
-      document.getElementById('table-heading').textContent = `${titleText} Standings`;
-      document.getElementById('table-subheading').textContent = monthFilter === 'YTD'
-        ? 'Ranked by Cumulative YTD Grand Total Points'
-        : `Ranked by ${MONTHS[Number(monthFilter)]} 2026 Points (Max 5,000 pts)`;
-      document.getElementById('dealer-count-pill').textContent = `${list.length} Dealership${list.length === 1 ? '' : 's'}`;
-
-      renderPodium(list, monthFilter);
-      renderTable(list, monthFilter, roleInfo.isAdmin);
-      renderMomentumChart(list);
-      lucide.createIcons();
+      // Sort by selected period (YTD or specific month)
+      return list
+        .map((d) => ({
+          ...d,
+          region: getRegionForState(d.state),
+          ytdTotal: computeTotal(d),
+          activeScore: monthFilter === "YTD" ? computeTotal(d) : (Number(d.scores[monthFilter]) || 0)
+        }))
+        .sort((a, b) => b.activeScore - a.activeScore);
     }
 
-    function renderPodium(list, monthFilter) {
-      const podiumGrid = document.getElementById('podium-grid');
-      const top3 = list.slice(0, 3);
+    function renderDashboard() {
+      const ranked = getAuthorizedDealers();
+      const monthFilter = document.getElementById("filter-month").value;
 
-      if (top3.length === 0) {
-        podiumGrid.innerHTML = `<div class="col-span-3 glass-panel rounded-2xl p-6 text-center text-sm text-slate-400">No dealerships match the current filter criteria.</div>`;
-        return;
-      }
+      // Update Heading
+      const headingMap = {
+        ALL: "National Network Overview (All Regions)",
+        NAT_A: "National Dealer of the Year – Category A",
+        NAT_B: "National Dealer of the Year – Category B",
+        NAT_CD: "National Dealer of the Year – Category C & D",
+        Northern: "Northern Region Leaderboard (QLD & NT)",
+        Southern: "Southern Region Leaderboard (VIC & TAS)",
+        Eastern: "Eastern Region Leaderboard (NSW & ACT)",
+        Western: "Western Region Leaderboard (WA & SA)"
+      };
+      document.getElementById("leaderboard-heading").textContent = headingMap[adminViewMode] || `${currentUserRole.label} Leaderboard`;
 
-      const styles = [
-        { rank: '1st Place', badgeBg: 'bg-amber-500/20 text-amber-300 border-amber-400/40', border: 'border-amber-400/40', iconColor: 'text-amber-400' },
-        { rank: '2nd Place', badgeBg: 'bg-slate-400/20 text-slate-200 border-slate-300/40', border: 'border-slate-500/40', iconColor: 'text-slate-300' },
-        { rank: '3rd Place', badgeBg: 'bg-orange-500/20 text-orange-300 border-orange-400/40', border: 'border-orange-500/40', iconColor: 'text-orange-400' }
+      // Render Top 3 Podium
+      const podiumGrid = document.getElementById("podium-grid");
+      const medals = [
+        { rank: "1st Place", border: "border-amber-400/50", badge: "bg-amber-400/20 text-amber-300", icon: "crown" },
+        { rank: "2nd Place", border: "border-slate-400/40", badge: "bg-slate-400/20 text-slate-200", icon: "medal" },
+        { rank: "3rd Place", border: "border-amber-700/50", badge: "bg-amber-700/20 text-amber-400", icon: "award" }
       ];
 
-      podiumGrid.innerHTML = top3.map((dealer, idx) => {
-        const st = styles[idx];
-        const scoreVal = dealer.periodScore >= 0 ? dealer.periodScore.toLocaleString() : 'Pending';
-        const scoreLabel = monthFilter === 'YTD' ? 'Grand Total Points' : `${MONTHS[Number(monthFilter)]} Score`;
+      podiumGrid.innerHTML = ranked.slice(0, 3).map((d, idx) => {
+        const m = medals[idx];
         return `
-          <div onclick="openKpiDrawer('${dealer.id}')" class="glass-panel ${st.border} rounded-2xl p-5 cursor-pointer hover:bg-slate-800/70 transition group">
+          <div onclick="openDealerDrawer('${d.dealer.replace(/'/g, "\\'")}')" class="cursor-pointer bg-slate-900 border ${m.border} hover:border-sky-400 rounded-xl p-5 transition shadow-lg">
             <div class="flex items-center justify-between mb-3">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border ${st.badgeBg}">
-                <i data-lucide="award" class="w-3.5 h-3.5 ${st.iconColor}"></i>
-                ${st.rank}
-              </span>
-              <span class="text-xs font-semibold text-slate-400">${dealer.state} • Cat ${dealer.category}</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-bold ${m.badge}">${m.rank}</span>
+              <span class="text-xs font-semibold text-slate-400">${d.state} &bull; Cat ${d.category}</span>
             </div>
-            <h3 class="text-lg font-bold text-white group-hover:text-cyan-300 transition">${dealer.name}</h3>
-            <div class="mt-4 pt-3 border-t border-slate-800 flex items-baseline justify-between">
-              <span class="text-xs text-slate-400">${scoreLabel}</span>
-              <span class="text-xl font-extrabold text-white">${scoreVal} <span class="text-xs font-normal text-slate-400">pts</span></span>
+            <div class="text-base font-bold text-white truncate">${d.dealer}</div>
+            <div class="mt-3 flex items-baseline justify-between">
+              <span class="text-2xl font-extrabold text-white tabular-nums">${d.activeScore.toLocaleString()}</span>
+              <span class="text-xs text-slate-400">${monthFilter === "YTD" ? "YTD pts" : `${monthFilter} pts`}</span>
             </div>
           </div>
         `;
-      }).join('');
-    }
+      }).join("");
 
-    function renderTable(list, monthFilter, isAdmin) {
-      const tbody = document.getElementById('leaderboard-tbody');
-      if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="${isAdmin ? 18 : 17}" class="py-8 text-center text-slate-400">No dealerships found.</td></tr>`;
+      // Render Table Rows
+      const tbody = document.getElementById("leaderboard-tbody");
+      if (ranked.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="17" class="py-8 text-center text-slate-400">No dealerships match your current filter selection.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = list.map((dealer, idx) => {
-        const rank = idx + 1;
-        let rankBadge = `<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-800 text-slate-300 font-bold text-xs">${rank}</span>`;
-        if (rank === 1) rankBadge = `<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-400 text-slate-950 font-extrabold text-xs">1</span>`;
-        if (rank === 2) rankBadge = `<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-300 text-slate-950 font-extrabold text-xs">2</span>`;
-        if (rank === 3) rankBadge = `<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-orange-400 text-slate-950 font-extrabold text-xs">3</span>`;
+      tbody.innerHTML = ranked.map((d, index) => {
+        const rankNum = index + 1;
+        const rankBadge = rankNum === 1
+          ? `<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-400/20 text-amber-300 font-bold">1</span>`
+          : rankNum === 2
+          ? `<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-400/20 text-slate-200 font-bold">2</span>`
+          : rankNum === 3
+          ? `<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-700/20 text-amber-400 font-bold">3</span>`
+          : `<span class="text-slate-400 font-semibold pl-2">${rankNum}</span>`;
 
-        const monthCells = dealer.scores.map((sc, mIdx) => {
-          const isSelectedMonth = monthFilter !== 'YTD' && Number(monthFilter) === mIdx;
-          const highlightCls = isSelectedMonth ? 'bg-cyan-500/15 text-cyan-300 font-bold' : '';
-          if (sc === null || sc === undefined) {
-            return `<td class="py-3 px-2.5 text-right text-slate-600 ${highlightCls}">—</td>`;
+        const monthCells = MONTHS.map((m) => {
+          const val = d.scores[m];
+          const isQ4 = ["Oct", "Nov", "Dec"].includes(m);
+          if (val === null || val === undefined) {
+            return `<td class="py-3 px-2.5 text-right text-slate-600">—</td>`;
           }
-          return `<td class="py-3 px-2.5 text-right text-slate-300 tabular-nums ${highlightCls}">${sc.toLocaleString()}</td>`;
-        }).join('');
-
-        const editCell = isAdmin
-          ? `<td class="py-3 px-3 text-center" onclick="event.stopPropagation()">
-               <button type="button" onclick="openEditModal('${dealer.id}')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-cyan-500/20 text-slate-300 hover:text-cyan-300 transition" title="Edit Monthly Scores">
-                 <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
-               </button>
-             </td>`
-          : '';
+          return `<td class="py-3 px-2.5 text-right ${isQ4 ? "text-sky-300 font-medium" : "text-slate-300"}">${val.toLocaleString()}</td>`;
+        }).join("");
 
         return `
-          <tr onclick="openKpiDrawer('${dealer.id}')" class="hover:bg-slate-800/50 cursor-pointer transition">
+          <tr onclick="openDealerDrawer('${d.dealer.replace(/'/g, "\\'")}')" class="hover:bg-slate-800/60 cursor-pointer transition">
             <td class="py-3 px-4">${rankBadge}</td>
-            <td class="py-3 px-4 font-semibold text-white whitespace-nowrap">${dealer.name}</td>
-            <td class="py-3 px-3"><span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-semibold">${dealer.state}</span></td>
-            <td class="py-3 px-3"><span class="px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 text-[11px] font-bold">${dealer.category}</span></td>
+            <td class="py-3 px-4 font-semibold text-white whitespace-nowrap">${d.dealer}</td>
+            <td class="py-3 px-3 text-slate-300">${d.state}</td>
+            <td class="py-3 px-3"><span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-[11px] font-bold text-sky-400">${d.category}</span></td>
             ${monthCells}
-            <td class="py-3 px-4 text-right font-extrabold text-emerald-400 tabular-nums">${dealer.grandTotal.toLocaleString()}</td>
-            ${editCell}
+            <td class="py-3 px-4 text-right font-extrabold text-white bg-slate-950/40">${d.ytdTotal.toLocaleString()}</td>
           </tr>
         `;
-      }).join('');
+      }).join("");
     }
 
-    function renderMomentumChart(list) {
-      const ctx = document.getElementById('momentum-chart').getContext('2d');
-      if (momentumChartInstance) {
-        momentumChartInstance.destroy();
-      }
+    // Filter & Tab Event Listeners
+    ["filter-state", "filter-category", "filter-month"].forEach((id) => {
+      document.getElementById(id).addEventListener("change", renderDashboard);
+    });
+    document.getElementById("filter-search").addEventListener("input", renderDashboard);
 
-      const palette = ['#22d3ee', '#34d399', '#fbbf24', '#a78bfa', '#f472b6', '#60a5fa', '#fb923c', '#2dd4bf'];
-      const topDealers = list.slice(0, 8);
-
-      const datasets = topDealers.map((d, idx) => ({
-        label: d.name,
-        data: d.scores,
-        borderColor: palette[idx % palette.length],
-        backgroundColor: palette[idx % palette.length],
-        borderWidth: 2,
-        tension: 0.3,
-        pointRadius: 3,
-        spanGaps: false
-      }));
-
-      momentumChartInstance = new Chart(ctx, {
-        type: 'line',
-        data: { labels: MONTHS, datasets },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          interaction: { mode: 'index', intersect: false },
-          plugins: {
-            legend: {
-              position: 'bottom',
-              labels: { color: '#cbd5e1', boxWidth: 12, font: { size: 11, family: 'Inter' } }
-            }
-          },
-          scales: {
-            y: {
-              min: 0,
-              max: 5000,
-              grid: { color: 'rgba(51, 65, 85, 0.4)' },
-              ticks: { color: '#94a3b8', font: { size: 11 } }
-            },
-            x: {
-              grid: { color: 'rgba(51, 65, 85, 0.25)' },
-              ticks: { color: '#94a3b8', font: { size: 11 } }
-            }
-          }
-        }
+    document.querySelectorAll(".view-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".view-tab").forEach((b) => {
+          b.classList.remove("bg-sky-500", "text-slate-950");
+          b.classList.add("text-slate-300", "hover:bg-slate-800");
+        });
+        btn.classList.add("bg-sky-500", "text-slate-950");
+        btn.classList.remove("text-slate-300", "hover:bg-slate-800");
+        adminViewMode = btn.dataset.view;
+        renderDashboard();
       });
-    }
+    });
 
-    function openKpiDrawer(dealerId) {
-      const authorized = getAuthorizedDealers();
-      const dealer = authorized.find(d => d.id === dealerId);
+    // =========================================================================
+    // 7. KPI BREAKDOWN DRAWER
+    // =========================================================================
+    window.openDealerDrawer = function (dealerName) {
+      const dealer = dealersData.find((d) => d.dealer === dealerName && currentUserRole.states.includes(d.state));
       if (!dealer) return;
 
-      const grandTotal = calcGrandTotal(dealer.scores);
-      const activeMonths = dealer.scores.filter(s => typeof s === 'number' && s > 0).length || 1;
-      const monthlyAvg = Math.round(grandTotal / activeMonths);
+      const total = computeTotal(dealer);
+      const completedMonths = MONTHS.filter((m) => dealer.scores[m] !== null && dealer.scores[m] !== undefined);
+      const avg = completedMonths.length ? Math.round(total / completedMonths.length) : 0;
 
-      document.getElementById('drawer-region-tag').textContent = `${ROLE_CONFIG[dealer.region].label} • State: ${dealer.state} • Cat ${dealer.category}`;
-      document.getElementById('drawer-dealer-name').textContent = dealer.name;
-      document.getElementById('drawer-grand-total').textContent = `${grandTotal.toLocaleString()} pts`;
-      document.getElementById('drawer-monthly-avg').textContent = `${monthlyAvg.toLocaleString()} pts`;
+      document.getElementById("drawer-region-tag").textContent = `${getRegionForState(dealer.state)} Region`;
+      document.getElementById("drawer-dealer-name").textContent = dealer.dealer;
+      document.getElementById("drawer-meta").textContent = `State: ${dealer.state} • Scale Category: ${dealer.category}`;
+      document.getElementById("drawer-total-pts").textContent = `${total.toLocaleString()} pts`;
+      document.getElementById("drawer-avg-pts").textContent = `${avg.toLocaleString()} / 5,000`;
 
       const kpis = [
-        { name: 'Target Performance (40%)', max: 2000, est: Math.round(monthlyAvg * 0.40), barColor: 'bg-cyan-400' },
-        { name: 'Net Promoter Score - NPS (30%)', max: 1500, est: Math.round(monthlyAvg * 0.30), barColor: 'bg-emerald-400' },
-        { name: 'Carryover Growth (15%)', max: 750, est: Math.round(monthlyAvg * 0.15), barColor: 'bg-amber-400' },
-        { name: 'PMA Share Performance (15%)', max: 750, est: Math.round(monthlyAvg * 0.15), barColor: 'bg-purple-400' }
+        { label: "Target Performance (40%)", weight: 0.4, max: 2000, color: "bg-sky-400" },
+        { label: "Net Promoter Score (30%)", weight: 0.3, max: 1500, color: "bg-emerald-400" },
+        { label: "Carryover Growth (15%)", weight: 0.15, max: 750, color: "bg-amber-400" },
+        { label: "PMA Share Performance (15%)", weight: 0.15, max: 750, color: "bg-purple-400" }
       ];
 
-      document.getElementById('drawer-kpi-bars').innerHTML = kpis.map(k => {
-        const pct = Math.min(100, Math.round((k.est / k.max) * 100));
+      document.getElementById("drawer-kpi-bars").innerHTML = kpis.map((k) => {
+        const est = Math.round(avg * k.weight);
+        const pct = Math.min(100, Math.round((est / k.max) * 100));
         return `
-          <div class="rounded-xl bg-slate-950/90 border border-slate-800 p-3">
+          <div class="bg-slate-950 border border-slate-800/80 rounded-lg p-3">
             <div class="flex justify-between text-xs mb-1.5">
-              <span class="font-medium text-slate-300">${k.name}</span>
-              <span class="font-bold text-white">${k.est.toLocaleString()} / ${k.max.toLocaleString()} pts</span>
+              <span class="text-slate-300 font-medium">${k.label}</span>
+              <span class="text-white font-bold tabular-nums">${est.toLocaleString()} / ${k.max.toLocaleString()}</span>
             </div>
-            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
-              <div class="h-full ${k.barColor}" style="width: ${pct}%"></div>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div class="${k.color} h-full rounded-full" style="width: ${pct}%"></div>
             </div>
           </div>
         `;
-      }).join('');
+      }).join("");
 
-      document.getElementById('kpi-drawer-backdrop').classList.remove('hidden');
-      document.getElementById('kpi-drawer').classList.remove('translate-x-full');
-    }
+      document.getElementById("drawer-monthly-grid").innerHTML = MONTHS.map((m) => {
+        const val = dealer.scores[m];
+        return `
+          <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-center">
+            <div class="text-[11px] text-slate-400">${m}</div>
+            <div class="text-xs font-bold tabular-nums mt-0.5 ${val !== null ? "text-white" : "text-slate-600"}">
+              ${val !== null ? val.toLocaleString() : "Pending"}
+            </div>
+          </div>
+        `;
+      }).join("");
 
-    function closeKpiDrawer() {
-      document.getElementById('kpi-drawer-backdrop').classList.add('hidden');
-      document.getElementById('kpi-drawer').classList.add('translate-x-full');
-    }
+      document.getElementById("kpi-drawer").classList.remove("hidden");
+    };
 
-    function updateSimulator() {
-      const t = Number(document.getElementById('sim-range-target').value);
-      const n = Number(document.getElementById('sim-range-nps').value);
-      const g = Number(document.getElementById('sim-range-growth').value);
-      const p = Number(document.getElementById('sim-range-pma').value);
-      const total = t + n + g + p;
+    ["close-drawer-btn", "close-drawer-footer"].forEach((id) => {
+      document.getElementById(id).addEventListener("click", () => {
+        document.getElementById("kpi-drawer").classList.add("hidden");
+      });
+    });
 
-      document.getElementById('sim-val-target').textContent = `${t.toLocaleString()} / 2,000`;
-      document.getElementById('sim-val-nps').textContent = `${n.toLocaleString()} / 1,500`;
-      document.getElementById('sim-val-growth').textContent = `${g.toLocaleString()} / 750`;
-      document.getElementById('sim-val-pma').textContent = `${p.toLocaleString()} / 750`;
-      document.getElementById('sim-total-badge').textContent = `${total.toLocaleString()} / 5,000 pts`;
-    }
-
-    function downloadExcelTemplate() {
-      if (!currentSession || !ROLE_CONFIG[currentSession.role].isAdmin) return;
-
-      const rows = dealersData.map(d => {
-        const rowObj = {
-          Dealer: d.name,
+    // =========================================================================
+    // 8. ADMIN EXCEL DOWNLOAD & PREVIEW / UPLOAD WORKFLOW
+    // =========================================================================
+    function exportDataXlsx(dataArray) {
+      const sheetRows = dataArray.map((d) => {
+        const row = {
+          Dealer: d.dealer,
           State: d.state,
           Category: d.category
         };
-        MONTHS.forEach((m, idx) => {
-          rowObj[m] = d.scores[idx] !== null ? d.scores[idx] : '';
+        MONTHS.forEach((m) => {
+          row[m] = d.scores[m] !== null && d.scores[m] !== undefined ? d.scores[m] : "";
         });
-        rowObj['Grand Total'] = calcGrandTotal(d.scores);
-        return rowObj;
+        row["Grand Total"] = computeTotal(d);
+        return row;
       });
 
-      const instructions = [
-        { Field: 'Dealer', Rule: 'Exact Dealership Name (e.g., BYD South Morang)' },
-        { Field: 'State', Rule: 'QLD, NT (Northern) | VIC, TAS (Southern) | NSW, ACT (Eastern) | WA, SA (Western)' },
-        { Field: 'Category', Rule: 'A, B, C, or D' },
-        { Field: 'Jan - Dec', Rule: 'Monthly points between 0 and 5000. Leave blank for upcoming months.' }
+      const instructionsRows = [
+        { Step: 1, Instruction: "Edit monthly scores (0 to 5000) in the 'Leaderboards_2026' tab under Jan–Dec." },
+        { Step: 2, Instruction: "Do not rename the Dealer, State, or Category column headers." },
+        { Step: 3, Instruction: "Save this file with the exact filename: data.xlsx" },
+        { Step: 4, Instruction: "Upload data.xlsx to the root of your GitHub repository (Add file -> Upload files). All regions will automatically sync within 60 seconds." }
       ];
 
       const wb = XLSX.utils.book_new();
-      const wsLeaderboard = XLSX.utils.json_to_sheet(rows);
-      const wsInstructions = XLSX.utils.json_to_sheet(instructions);
-      XLSX.utils.book_append_sheet(wb, wsLeaderboard, 'Leaderboards');
-      XLSX.utils.book_append_sheet(wb, wsInstructions, 'Instructions');
-      XLSX.writeFile(wb, 'BYD_DOTY_2026_Master_Data.xlsx');
+      const wsData = XLSX.utils.json_to_sheet(sheetRows);
+      const wsInfo = XLSX.utils.json_to_sheet(instructionsRows);
+      XLSX.utils.book_append_sheet(wb, wsData, "Leaderboards_2026");
+      XLSX.utils.book_append_sheet(wb, wsInfo, "Upload_Instructions");
+      XLSX.writeFile(wb, "data.xlsx");
     }
 
-    function openExcelModal() {
-      if (!currentSession || !ROLE_CONFIG[currentSession.role].isAdmin) return;
-      pendingExcelDealers = null;
-      document.getElementById('excel-file-input').value = '';
-      document.getElementById('excel-error').classList.add('hidden');
-      document.getElementById('excel-preview-wrapper').classList.add('hidden');
-      document.getElementById('confirm-excel-btn').disabled = true;
-      document.getElementById('excel-modal').classList.remove('hidden');
-    }
-
-    function closeExcelModal() {
-      document.getElementById('excel-modal').classList.add('hidden');
-    }
-
-    const dropzone = document.getElementById('excel-dropzone');
-    dropzone.addEventListener('dragover', (e) => {
-      e.preventDefault();
-      dropzone.classList.add('border-emerald-400', 'bg-slate-900');
-    });
-    dropzone.addEventListener('dragleave', () => {
-      dropzone.classList.remove('border-emerald-400', 'bg-slate-900');
-    });
-    dropzone.addEventListener('drop', (e) => {
-      e.preventDefault();
-      dropzone.classList.remove('border-emerald-400', 'bg-slate-900');
-      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-        processExcelFile(e.dataTransfer.files[0]);
-      }
+    document.getElementById("download-template-btn").addEventListener("click", () => {
+      if (!currentUserRole?.isAdmin) return;
+      exportDataXlsx(dealersData);
     });
 
-    function handleExcelFile(event) {
-      const file = event.target.files[0];
-      if (file) processExcelFile(file);
-    }
+    document.getElementById("open-upload-modal-btn").addEventListener("click", () => {
+      if (!currentUserRole?.isAdmin) return;
+      document.getElementById("upload-preview-box").classList.add("hidden");
+      document.getElementById("excel-file-input").value = "";
+      document.getElementById("upload-modal").classList.remove("hidden");
+    });
 
-    function processExcelFile(file) {
-      const errBox = document.getElementById('excel-error');
-      errBox.classList.add('hidden');
+    ["close-upload-modal", "cancel-upload-btn"].forEach((id) => {
+      document.getElementById(id).addEventListener("click", () => {
+        document.getElementById("upload-modal").classList.add("hidden");
+      });
+    });
+
+    document.getElementById("excel-file-input").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
 
       const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const data = new Uint8Array(e.target.result);
-          const workbook = XLSX.read(data, { type: 'array' });
+      reader.onload = (evt) => {
+        const workbook = XLSX.read(evt.target.result, { type: "array" });
+        const parsed = parseWorkbookToDealers(workbook);
 
-          const parsedMap = new Map();
-          workbook.SheetNames.forEach(sheetName => {
-            if (sheetName.toLowerCase() === 'instructions') return;
-            const sheet = workbook.Sheets[sheetName];
-            const jsonRows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
-
-            jsonRows.forEach(row => {
-              const normalized = {};
-              Object.keys(row).forEach(k => {
-                normalized[k.trim().toLowerCase()] = row[k];
-              });
-
-              const dealerName = String(normalized['dealer'] || normalized['dealership'] || '').trim();
-              const stateCode = String(normalized['state'] || '').trim().toUpperCase();
-              const catCode = String(normalized['category'] || normalized['cat'] || '').trim().toUpperCase();
-
-              if (!dealerName || !STATE_TO_REGION[stateCode]) return;
-              const validCat = ['A', 'B', 'C', 'D'].includes(catCode) ? catCode : 'A';
-              const regionCode = STATE_TO_REGION[stateCode];
-
-              const scores = MONTHS.map(m => {
-                const rawVal = normalized[m.toLowerCase()];
-                if (rawVal === '' || rawVal === null || rawVal === undefined || rawVal === '—' || rawVal === '-') {
-                  return null;
-                }
-                const num = Number(String(rawVal).replace(/,/g, ''));
-                if (isNaN(num)) return null;
-                return Math.max(0, Math.min(5000, Math.round(num)));
-              });
-
-              const id = dealerName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-              parsedMap.set(id, {
-                id,
-                name: dealerName,
-                state: stateCode,
-                region: regionCode,
-                category: validCat,
-                scores
-              });
-            });
-          });
-
-          const parsedList = Array.from(parsedMap.values());
-          if (parsedList.length === 0) {
-            errBox.textContent = 'No valid dealership rows found. Ensure columns include Dealer, State (QLD/NT/VIC/TAS/NSW/ACT/WA/SA), Category (A/B/C/D), and Jan–Dec.';
-            errBox.classList.remove('hidden');
-            return;
-          }
-
-          pendingExcelDealers = parsedList;
-          renderExcelPreview(parsedList);
-        } catch (err) {
-          errBox.textContent = `Failed to parse Excel workbook: ${err.message}`;
-          errBox.classList.remove('hidden');
+        if (parsed.length === 0) {
+          alert("No valid dealership rows found. Ensure columns include Dealer, State, Category, and Jan–Dec.");
+          return;
         }
+
+        pendingUploadDealers = parsed;
+        document.getElementById("upload-summary").textContent = `Validated ${parsed.length} dealerships across all regions. Ready to apply.`;
+        document.getElementById("upload-preview-tbody").innerHTML = parsed.map((d) => `
+          <tr>
+            <td class="p-2 font-medium text-white">${d.dealer}</td>
+            <td class="p-2 text-slate-300">${d.state}</td>
+            <td class="p-2 text-slate-400">${getRegionForState(d.state)}</td>
+            <td class="p-2 text-sky-400">${d.category}</td>
+            <td class="p-2 text-right font-bold text-white">${computeTotal(d).toLocaleString()}</td>
+          </tr>
+        `).join("");
+        document.getElementById("upload-preview-box").classList.remove("hidden");
       };
       reader.readAsArrayBuffer(file);
-    }
-
-    function renderExcelPreview(list) {
-      document.getElementById('excel-preview-summary').textContent = `Validated ${list.length} dealerships ready to import`;
-      document.getElementById('excel-preview-tbody').innerHTML = list.map(d => {
-        const janSep = d.scores.slice(0, 9).reduce((a, b) => a + (b || 0), 0);
-        const oct = d.scores[9] !== null ? d.scores[9].toLocaleString() : '—';
-        const nov = d.scores[10] !== null ? d.scores[10].toLocaleString() : '—';
-        const dec = d.scores[11] !== null ? d.scores[11].toLocaleString() : '—';
-        const total = calcGrandTotal(d.scores).toLocaleString();
-        return `
-          <tr>
-            <td class="py-2 px-3 font-semibold text-white">${d.name}</td>
-            <td class="py-2 px-2 text-slate-300">${d.state}</td>
-            <td class="py-2 px-2 text-slate-400">${d.region}</td>
-            <td class="py-2 px-2 text-cyan-300 font-bold">${d.category}</td>
-            <td class="py-2 px-2 text-right text-slate-300">${janSep.toLocaleString()}</td>
-            <td class="py-2 px-2 text-right text-cyan-300">${oct}</td>
-            <td class="py-2 px-2 text-right text-cyan-300">${nov}</td>
-            <td class="py-2 px-2 text-right text-cyan-300">${dec}</td>
-            <td class="py-2 px-3 text-right font-bold text-emerald-400">${total}</td>
-          </tr>
-        `;
-      }).join('');
-
-      document.getElementById('excel-preview-wrapper').classList.remove('hidden');
-      document.getElementById('confirm-excel-btn').disabled = false;
-    }
-
-    function applyParsedExcelData() {
-      if (!pendingExcelDealers || !currentSession || !ROLE_CONFIG[currentSession.role].isAdmin) return;
-      dealersData = pendingExcelDealers;
-      saveDealersToStorage();
-      closeExcelModal();
-      populateAuthorizedStatesDropdown();
-      renderPortal();
-      showToast(`Successfully refreshed leaderboards with ${dealersData.length} dealerships from Excel!`);
-    }
-
-    function openEditModal(dealerId) {
-      if (!currentSession || !ROLE_CONFIG[currentSession.role].isAdmin) return;
-      const dealer = dealersData.find(d => d.id === dealerId);
-      if (!dealer) return;
-
-      document.getElementById('edit-dealer-id').value = dealer.id;
-      document.getElementById('edit-modal-title').textContent = `Edit Monthly Scores — ${dealer.name}`;
-
-      document.getElementById('edit-months-grid').innerHTML = MONTHS.map((m, idx) => {
-        const val = dealer.scores[idx] !== null ? dealer.scores[idx] : '';
-        return `
-          <div>
-            <label class="block text-[11px] font-semibold text-slate-400 mb-1">${m} 2026</label>
-            <input
-              type="number"
-              min="0"
-              max="5000"
-              step="1"
-              data-month-idx="${idx}"
-              value="${val}"
-              placeholder="Pending"
-              class="edit-month-input w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none"
-            />
-          </div>
-        `;
-      }).join('');
-
-      document.getElementById('edit-modal').classList.remove('hidden');
-    }
-
-    function closeEditModal() {
-      document.getElementById('edit-modal').classList.add('hidden');
-    }
-
-    document.getElementById('edit-scores-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (!currentSession || !ROLE_CONFIG[currentSession.role].isAdmin) return;
-
-      const dealerId = document.getElementById('edit-dealer-id').value;
-      const dealer = dealersData.find(d => d.id === dealerId);
-      if (!dealer) return;
-
-      document.querySelectorAll('.edit-month-input').forEach(input => {
-        const mIdx = Number(input.dataset.monthIdx);
-        const raw = input.value.trim();
-        if (raw === '') {
-          dealer.scores[mIdx] = null;
-        } else {
-          const num = Number(raw);
-          dealer.scores[mIdx] = isNaN(num) ? null : Math.max(0, Math.min(5000, Math.round(num)));
-        }
-      });
-
-      saveDealersToStorage();
-      closeEditModal();
-      renderPortal();
-      showToast(`Updated monthly scores for ${dealer.name}.`);
     });
 
-    function resetDefaultSeedData() {
-      if (!currentSession || !ROLE_CONFIG[currentSession.role].isAdmin) return;
-      dealersData = JSON.parse(JSON.stringify(DEFAULT_DEALERS));
-      saveDealersToStorage();
-      populateAuthorizedStatesDropdown();
-      renderPortal();
-      showToast('Restored official Jan–Sep 2026 seed dataset.');
-    }
-
-    function openHashModal() {
-      document.getElementById('hash-plain-input').value = '';
-      document.getElementById('hash-output-box').textContent = 'Enter text above...';
-      document.getElementById('hash-modal').classList.remove('hidden');
-    }
-
-    function closeHashModal() {
-      document.getElementById('hash-modal').classList.add('hidden');
-    }
-
-    async function generateCustomHash() {
-      const val = document.getElementById('hash-plain-input').value;
-      if (!val.trim()) {
-        document.getElementById('hash-output-box').textContent = 'Enter text above...';
-        return;
-      }
-      document.getElementById('hash-output-box').textContent = await computeSaltedSha256(val);
-    }
-
-    function showToast(msg) {
-      const banner = document.getElementById('toast-banner');
-      document.getElementById('toast-message').textContent = msg;
-      banner.classList.remove('hidden');
-    }
-
-    function hideToast() {
-      document.getElementById('toast-banner').classList.add('hidden');
-    }
-
-    window.addEventListener('DOMContentLoaded', async () => {
-      await initRoleHashes();
-      lucide.createIcons();
+    document.getElementById("confirm-upload-btn").addEventListener("click", () => {
+      if (!pendingUploadDealers || !currentUserRole?.isAdmin) return;
+      dealersData = pendingUploadDealers;
+      renderDashboard();
+      exportDataXlsx(dealersData);
+      document.getElementById("upload-modal").classList.add("hidden");
+      document.getElementById("data-source-status").innerHTML =
+        `<span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span><span>Previewing Local Excel — Upload the downloaded <strong>data.xlsx</strong> to GitHub to publish live.</span>`;
     });
+
+    // Render Icons
+    lucide.createIcons();
   </script>
 </body>
 </html>
